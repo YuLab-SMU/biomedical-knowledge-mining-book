@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Guangchuang Yu">
+
+<title>37&nbsp; Evidence-guided biological interpretation – Biomedical Knowledge Mining Toolkit</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./reproducible-report.html" rel="next">
+<link href="./interpretation-reading.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-1052fe009f087138facd68728707b14e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-interpretation.html">Interpret and report biological evidence</a></li><li class="breadcrumb-item"><a href="./interpretation.html"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Evidence-guided biological interpretation</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Biomedical Knowledge Mining Toolkit</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/YuLab-SMU/biomedical-knowledge-mining-book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./00-start-here.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Start here: from data to a first result</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Start here: from data to a first result">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./first-workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The first complete workflow: ORA, GSEA, and plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-contract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data contracts for enrichment analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./choose-a-route.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Choose an enrichment route</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./01-analysis-engines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Choose the analysis engine</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Choose the analysis engine">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./enrichment-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Enrichment Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./enrichment-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Enrichment foundations: ORA and GSEA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./enrichment-network.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Network-aware and weighted enrichment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./enrichment-multiomics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Multi-omics enrichment integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./comparecluster-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Comparing biological themes from multiple gene lists</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./02-knowledge-sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Connect biological knowledge</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Connect biological knowledge">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gson.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">GSON: the knowledge representation and exchange layer</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./go-enrichment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">GO enrichment analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regulator-enrichment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Upstream regulator and participant enrichment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./kegg-enrichment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">KEGG enrichment analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reactome-enrichment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Reactome enrichment analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./disease-enrichment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Disease enrichment analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mesh-enrichment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">MeSH enrichment analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./universal-enrichment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Universal enrichment analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./other-databases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Analysis with Other Knowledge Bases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chipseeker-enrichment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Functional enrichment analysis of genomic coordinations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./03-evidence-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Organize and integrate evidence</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Organize and integrate evidence">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./identifier-utilities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Preparing and inspecting biological identifiers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./result-objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Manipulating enrichment result objects</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./semantic-similarity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Semantic Similarity Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./go-semantic-similarity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">GO semantic similarity analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./do-semantic-similarity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">DO semantic similarity analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mesh-semantic-similarity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">MeSH semantic similarity analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayesian-term-selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Bayesian term selection for enrichment results</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ppi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">PPI and evidence networks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pathway-mechanism.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Pathway-level mechanism evidence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./04-visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Visualize and communicate results</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Visualize and communicate results">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./enrichplot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Visualization of functional enrichment results</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./enrichplot-summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Common summary plots for enrichment results</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./enrichplot-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Gene–term and term–term networks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./enrichplot-gsea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">GSEA and distribution views</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./enrichplot-comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compare functional profiles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./comparecluster-visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Visualizing compared enrichment profiles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./enrichplot-specialized.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Publication-ready and specialized views</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./enrichplot-import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Import and visualize results from other tools</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./05-interpretation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Interpret and report biological evidence</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Interpret and report biological evidence">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./interpretation-reading.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">How to read an enrichment result</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./interpretation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Evidence-guided biological interpretation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproducible-report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">From analysis to a reproducible report</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./06-recipes-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Recipes and reference</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Recipes and reference">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./recipes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Task recipes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./leading-edge-nonmodel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Recipes: leading-edge analysis and non-model organisms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Frequently asked questions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./capability-map.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Package and capability map</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary-api-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Glossary, function index, and citations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-interpret-function" id="toc-the-interpret-function" class="nav-link active" data-scroll-target="#the-interpret-function"><span class="header-section-number">37.1</span> The <code>interpret</code> function</a>
+  <ul class="collapse">
+  <li><a href="#entry-points-and-inputs" id="toc-entry-points-and-inputs" class="nav-link" data-scroll-target="#entry-points-and-inputs"><span class="header-section-number">37.1.1</span> Entry points and inputs</a></li>
+  <li><a href="#cell-type-annotation" id="toc-cell-type-annotation" class="nav-link" data-scroll-target="#cell-type-annotation"><span class="header-section-number">37.1.2</span> Cell Type Annotation</a></li>
+  </ul></li>
+  <li><a href="#extended-evidence-inputs" id="toc-extended-evidence-inputs" class="nav-link" data-scroll-target="#extended-evidence-inputs"><span class="header-section-number">37.2</span> Extended evidence inputs</a></li>
+  <li><a href="#ppi-and-expression-evidence" id="toc-ppi-and-expression-evidence" class="nav-link" data-scroll-target="#ppi-and-expression-evidence"><span class="header-section-number">37.3</span> PPI and expression evidence</a></li>
+  <li><a href="#prior-labels-and-hierarchical-inputs" id="toc-prior-labels-and-hierarchical-inputs" class="nav-link" data-scroll-target="#prior-labels-and-hierarchical-inputs"><span class="header-section-number">37.4</span> Prior labels and hierarchical inputs</a></li>
+  <li><a href="#when-enrichment-returns-no-terms" id="toc-when-enrichment-returns-no-terms" class="nav-link" data-scroll-target="#when-enrichment-returns-no-terms"><span class="header-section-number">37.5</span> When enrichment returns no terms</a></li>
+  <li><a href="#visualization-of-interpretation-objects" id="toc-visualization-of-interpretation-objects" class="nav-link" data-scroll-target="#visualization-of-interpretation-objects"><span class="header-section-number">37.6</span> Visualization of interpretation objects</a></li>
+  <li><a href="#operational-checks" id="toc-operational-checks" class="nav-link" data-scroll-target="#operational-checks"><span class="header-section-number">37.7</span> Operational checks</a>
+  <ul class="collapse">
+  <li><a href="#choosing-a-model-and-switching-provider" id="toc-choosing-a-model-and-switching-provider" class="nav-link" data-scroll-target="#choosing-a-model-and-switching-provider"><span class="header-section-number">37.7.1</span> Choosing a Model and Switching Provider</a></li>
+  <li><a href="#multi-model-and-consensus-workflows" id="toc-multi-model-and-consensus-workflows" class="nav-link" data-scroll-target="#multi-model-and-consensus-workflows"><span class="header-section-number">37.7.2</span> Multi-Model and Consensus Workflows</a></li>
+  <li><a href="#practical-guidance-and-pitfalls" id="toc-practical-guidance-and-pitfalls" class="nav-link" data-scroll-target="#practical-guidance-and-pitfalls"><span class="header-section-number">37.7.3</span> Practical Guidance and Pitfalls</a></li>
+  </ul></li>
+  <li><a href="#worked-example-from-enrichment-to-a-report" id="toc-worked-example-from-enrichment-to-a-report" class="nav-link" data-scroll-target="#worked-example-from-enrichment-to-a-report"><span class="header-section-number">37.8</span> Worked Example: From Enrichment to a Report</a></li>
+  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps"><span class="header-section-number">37.9</span> Next steps</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/YuLab-SMU/biomedical-knowledge-mining-book/edit/master/interpretation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/YuLab-SMU/biomedical-knowledge-mining-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-interpretation.html">Interpret and report biological evidence</a></li><li class="breadcrumb-item"><a href="./interpretation.html"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Evidence-guided biological interpretation</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="evidence-guided-interpretation" class="quarto-section-identifier"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Evidence-guided biological interpretation</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Statistical enrichment results are evidence to inspect, not biological conclusions by themselves. This chapter describes how to move from enriched terms, core genes, networks, expression trends, and prior knowledge to a transparent interpretation. AI assistance is presented as an optional evidence-synthesis layer after those checks, not as a replacement for the enrichment analysis or literature review.</p>
+<p><a id="ai-assisted-biological-interpretation"></a></p>
+<p>Enrichment results identify terms and genes associated with the input, but they do not by themselves establish a mechanism. Interpretation therefore starts with the result object, core genes, background, database provenance, and any supporting expression or network evidence.</p>
+<section id="the-interpret-function" class="level2" data-number="37.1">
+<h2 data-number="37.1" class="anchored" data-anchor-id="the-interpret-function"><span class="header-section-number">37.1</span> The <code>interpret</code> function</h2>
+<p><code>interpret()</code> accepts <code>enrichResult</code>, <code>gseaResult</code>, or <code>compareClusterResult</code> objects and asks an LLM to organize the supplied evidence into a structured report. The report is a draft for evidence review, not a replacement for the enrichment test or literature validation.</p>
+<p>The function requires an API key for a provider supported by <code>aisdk</code>. If <code>model</code> is not supplied, it uses the current model from <code>aisdk::get_model()</code> / <code>aisdk::set_model()</code>; an explicit <code>model</code> argument overrides that default for one call. The examples below use DeepSeek through <code>DEEPSEEK_API_KEY</code>, but other <code>aisdk</code> providers can be used.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(aisdk)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Credentials come from the environment; a local .env file works too</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">".env"</span>) <span class="sc">&amp;&amp;</span> <span class="fu">requireNamespace</span>(<span class="st">"dotenv"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    dotenv<span class="sc">::</span><span class="fu">load_dot_env</span>()</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Set a session-wide default model. Any provider supported by aisdk works here;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># in CI the key is supplied as the DEEPSEEK_API_KEY repository secret.</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">set_model</span>(<span class="st">"deepseek:deepseek-v4-flash"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the current default model</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">get_model</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "deepseek:deepseek-v4-flash"</code></pre>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(clusterProfiler)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DOSE)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># A self-contained enrichment result: `edo` is built offline from the demo gene</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># list shipped with DOSE, so the example depends neither on a previous chapter</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># (`edo` is defined in the enrichplot chapter) nor on a network service.</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(geneList, <span class="at">package =</span> <span class="st">"DOSE"</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>de <span class="ot">&lt;-</span> <span class="fu">names</span>(geneList)[<span class="fu">abs</span>(geneList) <span class="sc">&gt;</span> <span class="fl">1.5</span>]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>edo <span class="ot">&lt;-</span> <span class="fu">enrichDO</span>(de)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Basic usage</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 'edo' is your enrichment result object</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">interpret</span>(edo)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">interpret_failed</span>(res)) {</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">"interpret() returned no report -- check the API key and quota:</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>         res<span class="sc">$</span>overview)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">render_interpretation_blocks</span>(res), <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="interpretation-report" open="">
+<summary>
+<strong>Interpretation — cluster Default</strong> <span class="interpretation-confidence">(Not returned)</span>
+</summary>
+<div style="border: 1px solid #dee2e6; border-radius: .4rem; padding: 1rem; margin: .75rem 0 1rem 0;">
+<p>
+<strong>Overview:</strong>
+</p>
+<p>
+The enrichment results are Disease Ontology terms dominated by three shared gene modules: (i) cell-cycle/pre-replication and mitotic genes, led by Meier-Gorlin syndrome (CDC45/CDT1/MCM5/CDC6/ORC6/ORC1) and multiple carcinomas with CDK1/AURKA/AURKB/PLK1/CCNB1/CCNE1/BIRC5/MKI67, plus microcephaly genes CENPE/NCAPH/ASPM/MAD2L1/LMNB1/KIF14; (ii) chemokine/antigen-presentation inflammation, seen in myocarditis, viral infectious disease, COVID-19/SARS, asthma, interstitial lung disease, sarcoidosis, and autoimmune thyroiditis; and (iii) ECM/vascular/metabolic remodeling, seen in aortic aneurysm, Marfan syndrome, heart valve disease, cardiomyopathy, type 2 diabetes mellitus, coronary artery disease, and stroke. The strongest terms include breast cancer (35/279), cardiomyopathy (35/279), type 2 diabetes mellitus (32/279), large intestine cancer (31/279), and stomach cancer (25/279), supporting a combined proliferative-inflammatory-stromal signature.
+</p>
+<p>
+<strong>Regulatory drivers:</strong>
+</p>
+<ul>
+<li>
+No upstream transcription-factor enrichment was supplied, so candidate master regulators are inferred from genes embedded in the enriched disease lists. Key candidates include EZH2 (breast cancer, stomach cancer, urinary bladder cancer, pancreatic cancer, lymphoma, hepatocellular carcinoma), FOXM1 (stomach cancer, type 2 diabetes mellitus, pancreatic cancer, hepatocellular carcinoma), FOSL1 (stomach cancer, female reproductive organ cancer, in situ carcinoma, head and neck cancer), ZEB1 (viral infectious disease, heart valve disease, corneal disease, coronary artery disease), FOXA1 (stomach cancer, breast cancer, esophageal cancer, lung non-small cell carcinoma, hepatocellular carcinoma), AR (breast cancer, female reproductive organ cancer, in situ carcinoma, endometriosis, prostate carcinoma, type 2 diabetes mellitus), PGR (in situ carcinoma, ductal carcinoma in situ, endometriosis), GATA3 (autoimmune thyroiditis, proteinuria, asthma), TBX3 (stomach cancer, female reproductive organ cancer, large intestine cancer, hepatocellular carcinoma, coronary artery disease), and PAX6 (open-angle glaucoma, corneal disease, type 2 diabetes mellitus, pancreatic cancer). These regulators are positioned to drive proliferation and epigenomic programs (EZH2/FOXM1), EMT/ECM programs (FOSL1/ZEB1), and lineage/hormone programs (FOXA1/AR/PGR/GATA3).
+</li>
+</ul>
+<p>
+<strong>Key mechanisms:</strong>
+</p>
+<p>
+Cell-cycle and replication: Meier-Gorlin syndrome genes CDC45/CDT1/MCM5/CDC6/ORC6/ORC1 and mitotic genes CDK1/AURKA/AURKB/PLK1/CCNB1/CCNE1/BIRC5/MKI67/RRM2/CDC25A recur across breast cancer, stomach cancer, urinary bladder cancer, cervical cancer, and hepatocellular carcinoma; microcephaly and primary microcephaly add CENPE/NCAPH/ASPM/MAD2L1/LMNB1/KIF14. ECM/vascular remodeling: MMP1/MMP9/MMP12, ELN, FBN1, COL14A1, COL16A1, COL4A5, LAMB2, ITGA7, TGFB3, AGTR1, and PDGFD appear in aortic aneurysm, abdominal aortic aneurysm, thoracic aortic aneurysm, Marfan syndrome, heart valve disease, open-angle glaucoma, and proteinuria. Chemokine/immune activation: CXCL9/CXCL10/CXCL11, CXCL8, CXCL3, CCL5, CCL8, CCL20, S100A8/S100A9, TAP1, HLA-DQA1, CTLA4, IDO1, GZMB, ICOS, and TNFRSF11A/TNFRSF11B appear in myocarditis, viral infectious disease, COVID-19, severe acute respiratory syndrome, asthma, interstitial lung disease, sarcoidosis, autoimmune thyroiditis, and rheumatic disease. Metabolic/endocrine-vascular: ADIPOQ, IRS1, PCK1, PPP1R3C, ADRA2A, CACNA1D, PLA2G7, F3, PLAT, and AGTR1 appear in type 2 diabetes mellitus, coronary artery disease, stroke, congestive heart failure, cardiomyopathy, and familial partial lipodystrophy.
+</p>
+<p>
+<strong>Crosstalk and interactions:</strong>
+</p>
+<p>
+MMPs (MMP1/MMP9/MMP12) are shared by cancer, aortic aneurysm, heart valve disease, glaucoma, and inflammatory lung disease, linking chemokine/immune activation to matrix degradation. AGTR1 and TGFB3 co-occur in cardiomyopathy, while AGTR1/PLA2G7/F3/PLAT/ADIPOQ/IRS1 co-occur in type 2 diabetes mellitus, coronary artery disease, and stroke, connecting renin-angiotensin, coagulation, and metabolic signaling. Chemokines CXCL9/CXCL10/CXCL11, CXCL8, CCL5, and CCL20 co-occur with CTLA4/IDO1/TAP1/HLA-DQA1 in viral infectious disease, COVID-19/SARS, asthma, sarcoidosis, and interstitial lung disease, indicating a coupled chemokine/antigen-presentation axis. EZH2/FOXM1/FOSL1/ZEB1 co-occur with cell-cycle genes and MMPs across carcinomas and cardiovascular terms, suggesting proliferation and EMT/ECM programs are coupled.
+</p>
+<p>
+<strong>Hypothesis:</strong>
+</p>
+<p>
+The shared signature suggests a coupled proliferation-inflammation-matrix remodeling program: EZH2/FOXM1/FOSL1/ZEB1 and lineage/hormone regulators (FOXA1/AR/PGR/GATA3) promote cell-cycle entry, EMT, and lineage-specific programs; chemokines (CXCL9/CXCL10/CXCL11, CXCL8, CCL5, CCL20) with antigen-presentation/checkpoint genes (TAP1/HLA-DQA1/CTLA4/IDO1) recruit and regulate immune cells; and MMPs/ELN/FBN1/AGTR1/TGFB3/PDGFD remodel ECM and vasculature. Metabolic genes ADIPOQ/IRS1/PLA2G7 and coagulation genes F3/PLAT further link systemic metabolic and vascular stress. Thus the enriched disease terms are not independent but reflect a common proliferative-inflammatory-stromal state that may be targetable by combining cell-cycle/epigenetic inhibition with chemokine/ECM-axis modulation.
+</p>
+<p>
+<strong>Narrative draft:</strong>
+</p>
+<p>
+Disease Ontology enrichment of the input gene set was dominated by neoplastic, immune-inflammatory, and cardiovascular/metabolic terms. The cell-cycle theme was anchored by Meier-Gorlin syndrome genes CDC45/CDT1/MCM5/CDC6/ORC6/ORC1 and by mitotic genes such as CDK1, AURKA, AURKB, PLK1, CCNB1, CCNE1, BIRC5, MKI67, RRM2, and CDC25A in breast cancer, stomach cancer, urinary bladder cancer, cervical cancer, and hepatocellular carcinoma; microcephaly terms contributed CENPE/NCAPH/ASPM/MAD2L1/LMNB1/KIF14. An inflammatory theme was supported by CXCL9/CXCL10/CXCL11, CXCL8, CXCL3, CCL5, CCL8, CCL20, S100A8/S100A9, TAP1, HLA-DQA1, CTLA4, IDO1, GZMB, ICOS, and TNFRSF11A/TNFRSF11B across myocarditis, viral infectious disease, COVID-19/SARS, asthma, interstitial lung disease, sarcoidosis, autoimmune thyroiditis, and rheumatic disease. A third theme comprised ECM/vascular and metabolic genes, including MMP1/MMP9/MMP12, ELN, FBN1, COL14A1, COL16A1, COL4A5, LAMB2, ITGA7, TGFB3, AGTR1, PDGFD, ADIPOQ, IRS1, PLA2G7, F3, and PLAT in aortic aneurysm, Marfan syndrome, heart valve disease, cardiomyopathy, type 2 diabetes mellitus, coronary artery disease, and stroke. Together these findings suggest that the input signature reflects a proliferative, chemokine-rich, matrix-remodeling state in which cell-cycle regulators, immune-recruitment programs, and vascular/metabolic pathways are functionally coupled.
+</p>
+<p>
+<strong>Network evidence:</strong>
+</p>
+<p>
+Key hubs in the inferred network are MMP9 (shared by stomach cancer, esophageal cancer, asthma, coronary artery disease, glomerulonephritis, and heart valve disease), EZH2/FOXM1/FOSL1 (carcinoma and cell-cycle terms), CXCL8/S100A8/CCL5 (viral infectious disease, SARS, asthma, sarcoidosis, and hypersensitivity reaction disease), and AGTR1/PLA2G7/F3/PLAT/ADIPOQ/IRS1 (type 2 diabetes mellitus, coronary artery disease, stroke, and cardiomyopathy). Specific modules include the pre-replication complex ORC1/ORC6/CDC6/CDT1/CDC45/MCM5 in Meier-Gorlin syndrome; the mitotic/spindle module CDK1/AURKA/AURKB/PLK1/CCNB1/CCNE1/BIRC5/MKI67 with CENPE/NCAPH/ASPM/MAD2L1/KIF14 in microcephaly; the antigen-processing module TAP1/HLA-DQA1 with CTLA4/IDO1/GZMB; and the ECM/vascular module MMP1/MMP9/MMP12/ELN/FBN1/COL14A1/COL16A1/COL4A5/LAMB2/ITGA7/TGFB3/AGTR1/PDGFD.
+</p>
+<details>
+<summary>
+Raw object print
+</summary>
+<pre><code>## Interpretation Result
+
+### Cluster: Default
+
+### 1. Overview
+The enrichment results are Disease Ontology terms dominated by three shared gene modules: (i) cell-cycle/pre-replication and mitotic genes, led by Meier-Gorlin syndrome (CDC45/CDT1/MCM5/CDC6/ORC6/ORC1) and multiple carcinomas with CDK1/AURKA/AURKB/PLK1/CCNB1/CCNE1/BIRC5/MKI67, plus microcephaly genes CENPE/NCAPH/ASPM/MAD2L1/LMNB1/KIF14; (ii) chemokine/antigen-presentation inflammation, seen in myocarditis, viral infectious disease, COVID-19/SARS, asthma, interstitial lung disease, sarcoidosis, and autoimmune thyroiditis; and (iii) ECM/vascular/metabolic remodeling, seen in aortic aneurysm, Marfan syndrome, heart valve disease, cardiomyopathy, type 2 diabetes mellitus, coronary artery disease, and stroke. The strongest terms include breast cancer (35/279), cardiomyopathy (35/279), type 2 diabetes mellitus (32/279), large intestine cancer (31/279), and stomach cancer (25/279), supporting a combined proliferative-inflammatory-stromal signature. 
+
+### 2. Regulatory Drivers
+No upstream transcription-factor enrichment was supplied, so candidate master regulators are inferred from genes embedded in the enriched disease lists. Key candidates include EZH2 (breast cancer, stomach cancer, urinary bladder cancer, pancreatic cancer, lymphoma, hepatocellular carcinoma), FOXM1 (stomach cancer, type 2 diabetes mellitus, pancreatic cancer, hepatocellular carcinoma), FOSL1 (stomach cancer, female reproductive organ cancer, in situ carcinoma, head and neck cancer), ZEB1 (viral infectious disease, heart valve disease, corneal disease, coronary artery disease), FOXA1 (stomach cancer, breast cancer, esophageal cancer, lung non-small cell carcinoma, hepatocellular carcinoma), AR (breast cancer, female reproductive organ cancer, in situ carcinoma, endometriosis, prostate carcinoma, type 2 diabetes mellitus), PGR (in situ carcinoma, ductal carcinoma in situ, endometriosis), GATA3 (autoimmune thyroiditis, proteinuria, asthma), TBX3 (stomach cancer, female reproductive organ cancer, large intestine cancer, hepatocellular carcinoma, coronary artery disease), and PAX6 (open-angle glaucoma, corneal disease, type 2 diabetes mellitus, pancreatic cancer). These regulators are positioned to drive proliferation and epigenomic programs (EZH2/FOXM1), EMT/ECM programs (FOSL1/ZEB1), and lineage/hormone programs (FOXA1/AR/PGR/GATA3). 
+
+### 3. Key Mechanisms
+Cell-cycle and replication: Meier-Gorlin syndrome genes CDC45/CDT1/MCM5/CDC6/ORC6/ORC1 and mitotic genes CDK1/AURKA/AURKB/PLK1/CCNB1/CCNE1/BIRC5/MKI67/RRM2/CDC25A recur across breast cancer, stomach cancer, urinary bladder cancer, cervical cancer, and hepatocellular carcinoma; microcephaly and primary microcephaly add CENPE/NCAPH/ASPM/MAD2L1/LMNB1/KIF14. ECM/vascular remodeling: MMP1/MMP9/MMP12, ELN, FBN1, COL14A1, COL16A1, COL4A5, LAMB2, ITGA7, TGFB3, AGTR1, and PDGFD appear in aortic aneurysm, abdominal aortic aneurysm, thoracic aortic aneurysm, Marfan syndrome, heart valve disease, open-angle glaucoma, and proteinuria. Chemokine/immune activation: CXCL9/CXCL10/CXCL11, CXCL8, CXCL3, CCL5, CCL8, CCL20, S100A8/S100A9, TAP1, HLA-DQA1, CTLA4, IDO1, GZMB, ICOS, and TNFRSF11A/TNFRSF11B appear in myocarditis, viral infectious disease, COVID-19, severe acute respiratory syndrome, asthma, interstitial lung disease, sarcoidosis, autoimmune thyroiditis, and rheumatic disease. Metabolic/endocrine-vascular: ADIPOQ, IRS1, PCK1, PPP1R3C, ADRA2A, CACNA1D, PLA2G7, F3, PLAT, and AGTR1 appear in type 2 diabetes mellitus, coronary artery disease, stroke, congestive heart failure, cardiomyopathy, and familial partial lipodystrophy. 
+
+### 4. Crosstalk &amp; Interactions
+MMPs (MMP1/MMP9/MMP12) are shared by cancer, aortic aneurysm, heart valve disease, glaucoma, and inflammatory lung disease, linking chemokine/immune activation to matrix degradation. AGTR1 and TGFB3 co-occur in cardiomyopathy, while AGTR1/PLA2G7/F3/PLAT/ADIPOQ/IRS1 co-occur in type 2 diabetes mellitus, coronary artery disease, and stroke, connecting renin-angiotensin, coagulation, and metabolic signaling. Chemokines CXCL9/CXCL10/CXCL11, CXCL8, CCL5, and CCL20 co-occur with CTLA4/IDO1/TAP1/HLA-DQA1 in viral infectious disease, COVID-19/SARS, asthma, sarcoidosis, and interstitial lung disease, indicating a coupled chemokine/antigen-presentation axis. EZH2/FOXM1/FOSL1/ZEB1 co-occur with cell-cycle genes and MMPs across carcinomas and cardiovascular terms, suggesting proliferation and EMT/ECM programs are coupled. 
+
+### 5. Hypothesis
+The shared signature suggests a coupled proliferation-inflammation-matrix remodeling program: EZH2/FOXM1/FOSL1/ZEB1 and lineage/hormone regulators (FOXA1/AR/PGR/GATA3) promote cell-cycle entry, EMT, and lineage-specific programs; chemokines (CXCL9/CXCL10/CXCL11, CXCL8, CCL5, CCL20) with antigen-presentation/checkpoint genes (TAP1/HLA-DQA1/CTLA4/IDO1) recruit and regulate immune cells; and MMPs/ELN/FBN1/AGTR1/TGFB3/PDGFD remodel ECM and vasculature. Metabolic genes ADIPOQ/IRS1/PLA2G7 and coagulation genes F3/PLAT further link systemic metabolic and vascular stress. Thus the enriched disease terms are not independent but reflect a common proliferative-inflammatory-stromal state that may be targetable by combining cell-cycle/epigenetic inhibition with chemokine/ECM-axis modulation. 
+
+### 6. Narrative Draft
+Disease Ontology enrichment of the input gene set was dominated by neoplastic, immune-inflammatory, and cardiovascular/metabolic terms. The cell-cycle theme was anchored by Meier-Gorlin syndrome genes CDC45/CDT1/MCM5/CDC6/ORC6/ORC1 and by mitotic genes such as CDK1, AURKA, AURKB, PLK1, CCNB1, CCNE1, BIRC5, MKI67, RRM2, and CDC25A in breast cancer, stomach cancer, urinary bladder cancer, cervical cancer, and hepatocellular carcinoma; microcephaly terms contributed CENPE/NCAPH/ASPM/MAD2L1/LMNB1/KIF14. An inflammatory theme was supported by CXCL9/CXCL10/CXCL11, CXCL8, CXCL3, CCL5, CCL8, CCL20, S100A8/S100A9, TAP1, HLA-DQA1, CTLA4, IDO1, GZMB, ICOS, and TNFRSF11A/TNFRSF11B across myocarditis, viral infectious disease, COVID-19/SARS, asthma, interstitial lung disease, sarcoidosis, autoimmune thyroiditis, and rheumatic disease. A third theme comprised ECM/vascular and metabolic genes, including MMP1/MMP9/MMP12, ELN, FBN1, COL14A1, COL16A1, COL4A5, LAMB2, ITGA7, TGFB3, AGTR1, PDGFD, ADIPOQ, IRS1, PLA2G7, F3, and PLAT in aortic aneurysm, Marfan syndrome, heart valve disease, cardiomyopathy, type 2 diabetes mellitus, coronary artery disease, and stroke. Together these findings suggest that the input signature reflects a proliferative, chemokine-rich, matrix-remodeling state in which cell-cycle regulators, immune-recruitment programs, and vascular/metabolic pathways are functionally coupled. 
+
+### 7. Refined Regulatory Network
+Key Interactions:
+  EZH2 -- CDK1 (activation) - EZH2 and CDK1 co-occur in breast cancer, urinary bladder cancer, and hepatocellular carcinoma, supporting an epigenome-cell-cycle proliferation module.
+  FOXM1 -- MKI67 (activation) - FOXM1 and MKI67 co-occur in stomach cancer, pancreatic cancer, and hepatocellular carcinoma, consistent with FOXM1 driving proliferation.
+  FOXM1 -- CDK1 (activation) - FOXM1 and CDK1 co-occur in hepatocellular carcinoma, linking a proliferation-associated transcription factor to mitotic kinase activity.
+  FOSL1 -- MMP9 (activation) - FOSL1 and MMP9 co-occur in stomach cancer, in situ carcinoma, and head and neck cancer, linking AP-1 activity to matrix degradation.
+  ZEB1 -- MMP9 (activation) - ZEB1 and MMP9 co-occur in heart valve disease, corneal disease, and coronary artery disease, supporting ZEB1-linked EMT/ECM remodeling.
+  AGTR1 -- MMP9 (activation) - AGTR1 and MMP9 co-occur in glomerulonephritis, coronary artery disease, and congestive heart failure, linking angiotensin signaling to matrix metalloproteinase activity.
+  AGTR1 -- TGFB3 (activation) - AGTR1 and TGFB3 co-occur in cardiomyopathy, supporting a renin-angiotensin-TGFB fibrotic axis.
+  CXCL8 -- MMP9 (activation) - CXCL8 and MMP9 co-occur in stomach cancer, esophageal cancer, and asthma, linking chemokine signaling to ECM turnover.
+  CXCL8 -- S100A8 (activation) - S100A8 and CXCL8 co-occur in viral infectious disease and severe acute respiratory syndrome, supporting S100A8-driven chemokine amplification.
+  CCL5 -- CTLA4 (recruitment) - CCL5 and CTLA4 co-occur in viral infectious disease, asthma, sarcoidosis, and hypersensitivity reaction disease, consistent with CCL5-mediated T-cell recruitment into CTLA4-associated immune contexts.
+  TAP1 -- HLA-DQA1 (functional cooperation) - TAP1 and HLA-DQA1 co-occur in viral infectious disease, rheumatic disease, asthma, primary bacterial infectious disease, and diffuse scleroderma, supporting an antigen-processing/presentation module.
+  CTLA4 -- IDO1 (activation) - CTLA4 and IDO1 co-occur in viral infectious disease, consistent with an immune-checkpoint/IDO regulatory module.
+  ADIPOQ -- IRS1 (activation) - ADIPOQ and IRS1 co-occur in type 2 diabetes mellitus, supporting adiponectin-insulin signaling crosstalk.
+  F3 -- PLAT (functional cooperation) - F3 and PLAT co-occur in type 2 diabetes mellitus, coronary artery disease, and viral infectious disease, linking coagulation and fibrinolysis.
+  ELN -- FBN1 (binding) - ELN and FBN1 co-occur in aortic aneurysm and heart valve disease, supporting an elastic fiber/microfibril ECM module.
+  FOXA1 -- TFF1 (activation) - FOXA1 and TFF1 co-occur in stomach cancer and breast cancer, supporting a lineage-specific FOXA1-TFF1 program.
+
+**Network Evidence:**
+Key hubs in the inferred network are MMP9 (shared by stomach cancer, esophageal cancer, asthma, coronary artery disease, glomerulonephritis, and heart valve disease), EZH2/FOXM1/FOSL1 (carcinoma and cell-cycle terms), CXCL8/S100A8/CCL5 (viral infectious disease, SARS, asthma, sarcoidosis, and hypersensitivity reaction disease), and AGTR1/PLA2G7/F3/PLAT/ADIPOQ/IRS1 (type 2 diabetes mellitus, coronary artery disease, stroke, and cardiomyopathy). Specific modules include the pre-replication complex ORC1/ORC6/CDC6/CDT1/CDC45/MCM5 in Meier-Gorlin syndrome; the mitotic/spindle module CDK1/AURKA/AURKB/PLK1/CCNB1/CCNE1/BIRC5/MKI67 with CENPE/NCAPH/ASPM/MAD2L1/KIF14 in microcephaly; the antigen-processing module TAP1/HLA-DQA1 with CTLA4/IDO1/GZMB; and the ECM/vascular module MMP1/MMP9/MMP12/ELN/FBN1/COL14A1/COL16A1/COL4A5/LAMB2/ITGA7/TGFB3/AGTR1/PDGFD. 
+</code></pre>
+</details>
+</div>
+</details>
+<section id="entry-points-and-inputs" class="level3" data-number="37.1.1">
+<h3 data-number="37.1.1" class="anchored" data-anchor-id="entry-points-and-inputs"><span class="header-section-number">37.1.1</span> Entry points and inputs</h3>
+<p>The question decides which entry point to use; all four return a model-written draft that still has to be checked against the result object:</p>
+<ul>
+<li><strong><code>interpret()</code></strong> organizes enrichment evidence into a biological narrative;</li>
+<li><strong><code>interpret_agent()</code></strong> runs the Cleaner–Detective–Storyteller pipeline and returns <code>conclusion</code>, the answer to the question posed in <code>context</code>; <code>prior</code> makes it check another tool’s label, and <code>review = TRUE</code> adds an audit agent;</li>
+<li><strong><code>interpret_hierarchical()</code></strong> labels minor clusters while constraining them to the supplied major-cluster context;</li>
+<li><strong><code>interpret_dialogue()</code></strong> continues the conversation interactively.</li>
+</ul>
+<p>The input can be one result object, a list of compatible objects, or a <code>compareCluster</code> result processed by cluster. For example, <code>list(go_res, kegg_res)</code> combines compatible knowledge sources, while a <code>compareCluster</code> result returns one report per cluster. The returned fields are structured so that reports can be checked, compared, and rendered consistently.</p>
+<p>For single-cell data, the marker table can come from <code>Seurat::FindAllMarkers()</code> or another marker-calling method. Keep the cluster and gene columns, use the same identifier namespace in the marker and CellMarker tables, and pass the grouped markers through <code>compareCluster()</code> before annotation. The executable example below uses the repository-local CellMarker table so that it does not depend on a separate count matrix or a pasted annotation report. A complete Seurat marker workflow is available in the <a href="https://satijalab.org/seurat/articles/pbmc3k_tutorial.html#assigning-cell-type-identity-to-clusters">pbmc3k tutorial</a>.</p>
+</section>
+<section id="cell-type-annotation" class="level3" data-number="37.1.2">
+<h3 data-number="37.1.2" class="anchored" data-anchor-id="cell-type-annotation"><span class="header-section-number">37.1.2</span> Cell Type Annotation</h3>
+<p>The cell-type example reads the local <code>datasets/Cell_marker_Human.xlsx</code> marker table, builds four marker profiles, runs <code>compareCluster()</code> with <code>enricher()</code>, and asks <code>interpret_agent()</code> which cell type each cluster most likely is — the question goes in <code>context</code>, and the answer comes back as <code>conclusion</code> — when <code>DEEPSEEK_API_KEY</code> is available.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(clusterProfiler)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>cell_marker_path <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"datasets"</span>, <span class="st">"Cell_marker_Human.xlsx"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(cell_marker_path)) {</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">"The cell-marker dataset is missing: "</span>, cell_marker_path)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>cell_marker <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(cell_marker_path)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>TERM2GENE_cell <span class="ot">&lt;-</span> cell_marker <span class="sc">|&gt;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">transmute</span>(</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">cell_name =</span> .data[[<span class="st">"Cell name"</span>]],</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        <span class="at">marker =</span> <span class="fu">toupper</span>(.data[[<span class="st">"Marker"</span>]])</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        <span class="sc">!</span><span class="fu">is.na</span>(cell_name), <span class="sc">!</span><span class="fu">is.na</span>(marker),</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>        <span class="fu">nzchar</span>(cell_name), <span class="fu">nzchar</span>(marker)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">distinct</span>()</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="co"># A compact marker panel keeps the example transparent and the prompt small.</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>marker_sets <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">T_cell =</span> <span class="fu">c</span>(<span class="st">"CD3D"</span>, <span class="st">"CD3E"</span>, <span class="st">"TRBC1"</span>, <span class="st">"IL7R"</span>, <span class="st">"LTB"</span>, <span class="st">"MAL"</span>, <span class="st">"CCR7"</span>, <span class="st">"LST1"</span>),</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">B_cell =</span> <span class="fu">c</span>(<span class="st">"CD79A"</span>, <span class="st">"MS4A1"</span>, <span class="st">"CD37"</span>, <span class="st">"CD79B"</span>, <span class="st">"HLA-DRA"</span>, <span class="st">"CD74"</span>, <span class="st">"BANK1"</span>),</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">Monocyte =</span> <span class="fu">c</span>(<span class="st">"LYZ"</span>, <span class="st">"S100A8"</span>, <span class="st">"S100A9"</span>, <span class="st">"CTSS"</span>, <span class="st">"FCN1"</span>, <span class="st">"LGALS3"</span>, <span class="st">"TYROBP"</span>, <span class="st">"LST1"</span>),</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">NK_cell =</span> <span class="fu">c</span>(<span class="st">"NKG7"</span>, <span class="st">"GNLY"</span>, <span class="st">"PRF1"</span>, <span class="st">"GZMB"</span>, <span class="st">"KLRD1"</span>, <span class="st">"FCGR3A"</span>, <span class="st">"XCL1"</span>, <span class="st">"XCL2"</span>)</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>marker_table <span class="ot">&lt;-</span> <span class="fu">do.call</span>(</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    rbind,</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lapply</span>(<span class="fu">names</span>(marker_sets), <span class="cf">function</span>(cluster) {</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>        <span class="fu">data.frame</span>(</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>            <span class="at">cluster =</span> cluster,</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>            <span class="at">gene =</span> marker_sets[[cluster]],</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>            <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>cell_marker_enrichment <span class="ot">&lt;-</span> <span class="fu">compareCluster</span>(</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>    gene <span class="sc">~</span> cluster,</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> marker_table,</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">fun =</span> enricher,</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">TERM2GENE =</span> TERM2GENE_cell,</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">pvalueCutoff =</span> <span class="dv">1</span>,</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">qvalueCutoff =</span> <span class="dv">1</span>,</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">minGSSize =</span> <span class="dv">2</span>,</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">maxGSSize =</span> <span class="dv">500</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>annotation_reports <span class="ot">&lt;-</span> <span class="fu">interpret_agent</span>(</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>    cell_marker_enrichment,</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">context =</span> <span class="fu">paste</span>(</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Human single-cell marker panels. Each cluster is a compact set of"</span>,</span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>        <span class="st">"top marker genes and was tested against the local CellMarker database."</span>,</span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Which cell type does each cluster most likely correspond to?"</span>,</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Use the enrichment terms as supporting evidence, but prefer markers"</span>,</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>        <span class="st">"that distinguish closely related cell types, and explain which"</span>,</span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>        <span class="st">"supplied markers and cell-marker terms support the label."</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_pathways =</span> <span class="dv">12</span>,</span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_tokens =</span> <span class="dv">4096</span>,</span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>    <span class="at">temperature =</span> <span class="fl">0.1</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">inherits</span>(annotation_reports, <span class="st">"interpretation"</span>)) {</span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>    annotation_reports <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">Default =</span> annotation_reports)</span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.list</span>(annotation_reports) <span class="sc">||</span> <span class="fu">length</span>(annotation_reports) <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">"DeepSeek returned no cell-type annotation reports."</span>)</span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (report <span class="cf">in</span> annotation_reports) {</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">annotation_failed</span>(report)) {</span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>        <span class="fu">stop</span>(</span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>            <span class="st">"DeepSeek cell-type annotation failed for cluster "</span>,</span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(report<span class="sc">$</span>cluster)) report<span class="sc">$</span>cluster <span class="cf">else</span> <span class="st">"(unknown)"</span>,</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>            <span class="st">": "</span>,</span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(report<span class="sc">$</span>overview)) report<span class="sc">$</span>overview <span class="cf">else</span> <span class="st">"no diagnostic returned"</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The result below is generated from the live object returned by DeepSeek. It is rendered as an HTML block, not Markdown headings: the preview is readable in the chapter, while the raw <code>print()</code> output remains available in a collapsed section without entering the book’s table of contents.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">render_interpretation_blocks</span>(annotation_reports), <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="interpretation-report" open="">
+<summary>
+<strong>Interpretation — cluster B_cell</strong> <span class="interpretation-confidence">(Not returned)</span>
+</summary>
+<div style="border: 1px solid #dee2e6; border-radius: .4rem; padding: 1rem; margin: .75rem 0 1rem 0;">
+<p>
+<strong>Overview:</strong>
+</p>
+<p>
+The cluster markers define a B-lineage population with strong expression of BCR-associated genes (CD79A, CD79B, MS4A1, CD37, BANK1) and MHC class II antigen-presentation genes (HLA-DRA, CD74). Among the retained enrichment terms, Follicular B cell is best supported because 5/7 markers match it, including BANK1, MS4A1, CD79A, CD79B and CD74. Mature B cell and Naive B cell remain closely related alternatives, while Marginal zone B cell is less specific. The overall profile is most consistent with a mature/follicular B-cell identity rather than a non-B or pre-B population.
+</p>
+<p>
+<strong>Regulatory drivers:</strong>
+</p>
+<ul>
+<li>
+BANK1
+</li>
+<li>
+CD79A
+</li>
+<li>
+CD79B
+</li>
+<li>
+MS4A1
+</li>
+<li>
+HLA-DRA
+</li>
+</ul>
+<p>
+<strong>Key mechanisms:</strong>
+</p>
+<p>
+Two major modules underlie the label. The first is the B-cell receptor signaling complex, represented by CD79A/CD79B, BANK1, CD37 and MS4A1; this module establishes B-lineage identity and a mature BCR-responsive program. The second is MHC class II antigen presentation, represented by HLA-DRA and CD74; this supports the antigen-presenting capacity typical of mature B cells. The combination of a BCR module with MHC class II machinery and BANK1 expression favors a follicular/mature B-cell phenotype over naive or marginal-zone B cells.
+</p>
+<p>
+<strong>Crosstalk and interactions:</strong>
+</p>
+<p>
+The BCR signaling and MHC class II modules are functionally linked in mature B cells: BCR engagement promotes antigen uptake and processing, while MHC class II/CD74-mediated antigen presentation supports T-cell help. BANK1 modulates BCR-derived signaling, and MS4A1/CD37 are associated with B-cell surface complexes that influence BCR responses. This crosstalk explains why the cluster shows both B-lineage/BCR markers and antigen-presentation markers, and why the combined signature is more consistent with follicular B cells than with non-B HLA-DRA/CD74-positive cells or less-specific B-cell subsets.
+</p>
+<p>
+<strong>Hypothesis:</strong>
+</p>
+<p>
+The cluster represents a mature/follicular B-cell population in which BCR signaling and MHC class II antigen presentation are co-expressed. BANK1, CD79A/CD79B, MS4A1 and CD37 define the BCR-associated mature B-cell program, while HLA-DRA/CD74 indicate antigen-presenting capacity. Biologically, this implies a follicular B-cell identity adapted for antigen recognition, uptake and T-cell interaction, rather than a naive or marginal-zone B-cell program.
+</p>
+<p>
+<strong>Narrative draft:</strong>
+</p>
+<p>
+The cluster is best annotated as follicular B cells. It expresses canonical B-lineage and BCR-associated markers including CD79A, CD79B, MS4A1, CD37 and BANK1, together with the MHC class II antigen-presentation markers HLA-DRA and CD74. In the CellMarker comparison, Follicular B cell is the strongest retained term, matching 5/7 markers (BANK1, MS4A1, CD79A, CD79B and CD74), with Mature B cell and Naive B cell as closely related alternatives and Marginal zone B cell as a less-specific possibility. BANK1 provides additional support for a mature/follicular B-cell program, while HLA-DRA/CD74 indicate antigen-presenting B cells rather than a non-B mononuclear phagocyte or oligodendroglial identity. Thus, the supplied markers and enrichment terms jointly favor a follicular B-cell label.
+</p>
+<p>
+<strong>Network evidence:</strong>
+</p>
+<p>
+The refined network centers on BCR signaling (CD79A/CD79B, BANK1, CD37, MS4A1) and MHC class II antigen presentation (HLA-DRA/CD74), matching the retained mature/follicular B-cell terms. CD79A/CD79B and MS4A1 provide strong B-lineage and BCR-associated identity; BANK1 supports a mature/follicular B-cell program; HLA-DRA/CD74 support antigen-presenting B cells. Together these modules explain Follicular B cell as the best-supported label, with Mature B cell and Naive B cell as closely related alternatives and Marginal zone B cell as less specific.
+</p>
+<details>
+<summary>
+Raw object print
+</summary>
+<pre><code>## Interpretation Result
+
+### Cluster: B_cell
+
+**Conclusion:** Follicular B cell
+
+### 1. Overview
+The cluster markers define a B-lineage population with strong expression of BCR-associated genes (CD79A, CD79B, MS4A1, CD37, BANK1) and MHC class II antigen-presentation genes (HLA-DRA, CD74). Among the retained enrichment terms, Follicular B cell is best supported because 5/7 markers match it, including BANK1, MS4A1, CD79A, CD79B and CD74. Mature B cell and Naive B cell remain closely related alternatives, while Marginal zone B cell is less specific. The overall profile is most consistent with a mature/follicular B-cell identity rather than a non-B or pre-B population. 
+
+### 2. Regulatory Drivers
+- BANK1
+- CD79A
+- CD79B
+- MS4A1
+- HLA-DRA 
+
+### 3. Key Mechanisms
+Two major modules underlie the label. The first is the B-cell receptor signaling complex, represented by CD79A/CD79B, BANK1, CD37 and MS4A1; this module establishes B-lineage identity and a mature BCR-responsive program. The second is MHC class II antigen presentation, represented by HLA-DRA and CD74; this supports the antigen-presenting capacity typical of mature B cells. The combination of a BCR module with MHC class II machinery and BANK1 expression favors a follicular/mature B-cell phenotype over naive or marginal-zone B cells. 
+
+### 4. Crosstalk &amp; Interactions
+The BCR signaling and MHC class II modules are functionally linked in mature B cells: BCR engagement promotes antigen uptake and processing, while MHC class II/CD74-mediated antigen presentation supports T-cell help. BANK1 modulates BCR-derived signaling, and MS4A1/CD37 are associated with B-cell surface complexes that influence BCR responses. This crosstalk explains why the cluster shows both B-lineage/BCR markers and antigen-presentation markers, and why the combined signature is more consistent with follicular B cells than with non-B HLA-DRA/CD74-positive cells or less-specific B-cell subsets. 
+
+### 5. Hypothesis
+The cluster represents a mature/follicular B-cell population in which BCR signaling and MHC class II antigen presentation are co-expressed. BANK1, CD79A/CD79B, MS4A1 and CD37 define the BCR-associated mature B-cell program, while HLA-DRA/CD74 indicate antigen-presenting capacity. Biologically, this implies a follicular B-cell identity adapted for antigen recognition, uptake and T-cell interaction, rather than a naive or marginal-zone B-cell program. 
+
+### 6. Narrative Draft
+The cluster is best annotated as follicular B cells. It expresses canonical B-lineage and BCR-associated markers including CD79A, CD79B, MS4A1, CD37 and BANK1, together with the MHC class II antigen-presentation markers HLA-DRA and CD74. In the CellMarker comparison, Follicular B cell is the strongest retained term, matching 5/7 markers (BANK1, MS4A1, CD79A, CD79B and CD74), with Mature B cell and Naive B cell as closely related alternatives and Marginal zone B cell as a less-specific possibility. BANK1 provides additional support for a mature/follicular B-cell program, while HLA-DRA/CD74 indicate antigen-presenting B cells rather than a non-B mononuclear phagocyte or oligodendroglial identity. Thus, the supplied markers and enrichment terms jointly favor a follicular B-cell label. 
+
+### 7. Refined Regulatory Network
+Key Interactions:
+  CD79A -- CD79B (binding) - CD79A and CD79B form the B-cell receptor signaling heterodimer and are canonical B-lineage markers.
+  CD79A -- BANK1 (activation) - BCR/CD79 signaling recruits and activates BANK1, a B-cell scaffold that regulates calcium mobilization.
+  CD79B -- BANK1 (activation) - CD79B ITAM signaling is upstream of BANK1 activation in BCR-stimulated B cells.
+  CD79A -- MS4A1 (modulation) - MS4A1/CD20 associates with and modulates BCR signaling through the CD79 complex.
+  CD79A -- CD37 (modulation) - CD37 is a B-cell tetraspanin that regulates BCR/CD79 signaling and B-cell activation.
+  HLA-DRA -- CD74 (binding) - HLA-DRA associates with CD74 invariant chain in MHC class II antigen-presenting complexes.
+
+**Network Evidence:**
+The refined network centers on BCR signaling (CD79A/CD79B, BANK1, CD37, MS4A1) and MHC class II antigen presentation (HLA-DRA/CD74), matching the retained mature/follicular B-cell terms. CD79A/CD79B and MS4A1 provide strong B-lineage and BCR-associated identity; BANK1 supports a mature/follicular B-cell program; HLA-DRA/CD74 support antigen-presenting B cells. Together these modules explain Follicular B cell as the best-supported label, with Mature B cell and Naive B cell as closely related alternatives and Marginal zone B cell as less specific. 
+</code></pre>
+</details>
+</div>
+</details>
+<details class="interpretation-report" open="">
+<summary>
+<strong>Interpretation — cluster Monocyte</strong> <span class="interpretation-confidence">(Not returned)</span>
+</summary>
+<div style="border: 1px solid #dee2e6; border-radius: .4rem; padding: 1rem; margin: .75rem 0 1rem 0;">
+<p>
+<strong>Overview:</strong>
+</p>
+<p>
+The cluster is best explained as a classical CD14 monocyte population. The marker set LYZ, S100A8, S100A9, FCN1, CTSS, TYROBP, and LST1 captures core myeloid identity, phagocytic/lysosomal activity, alarmin-associated inflammation, and ITAM signaling. The absence of distinguishing CD16 monocyte, neutrophil, cDC2/DC3, and broad myeloid markers supports a specific CD14 monocyte label rather than a related or overly broad alternative.
+</p>
+<p>
+<strong>Regulatory drivers:</strong>
+</p>
+<ul>
+<li>
+SPI1
+</li>
+<li>
+CEBPB
+</li>
+<li>
+NFKB1
+</li>
+<li>
+RELA
+</li>
+<li>
+SYK
+</li>
+</ul>
+<p>
+<strong>Key mechanisms:</strong>
+</p>
+<p>
+The markers group into four coherent themes: (1) CD14 monocyte identity and myeloid differentiation, driven by SPI1/CEBPB and reflected by LYZ, LST1, TYROBP, and CTSS; (2) alarmin/calprotectin biology through S100A8 and S100A9, indicating an inflammatory classical monocyte state; (3) lysosomal-phagocytic function through FCN1 and CTSS; and (4) TYROBP-SYK ITAM signaling linked to NF-kB inflammatory activation. Together these modules support a classical CD14 monocyte phenotype rather than CD16 monocytes, neutrophils, or conventional dendritic cells.
+</p>
+<p>
+<strong>Crosstalk and interactions:</strong>
+</p>
+<p>
+TYROBP-SYK ITAM signaling can feed into NF-kB activation, connecting the myeloid identity module to inflammatory gene expression. SPI1 and CEBPB provide lineage competence for monocyte genes while NFKB1/RELA amplify the S100A8/S100A9 alarmin and FCN1/CTSS phagocytic-inflammatory program. This creates a self-reinforcing monocyte activation network in which lineage TFs, ITAM signaling, and NF-kB cooperate to maintain the observed CD14 monocyte state.
+</p>
+<p>
+<strong>Hypothesis:</strong>
+</p>
+<p>
+The cluster represents an inflammatory classical CD14 monocyte whose identity is maintained by SPI1/CEBPB-driven myeloid transcriptional programs and whose activation state is reinforced by TYROBP-SYK ITAM signaling and NF-kB-mediated alarmin/phagocytic gene expression. This explains the observed LYZ, S100A8, S100A9, FCN1, CTSS, TYROBP, and LST1 signature and argues against CD16 monocyte, neutrophil, cDC2/DC3, or nonspecific myeloid labels.
+</p>
+<p>
+<strong>Narrative draft:</strong>
+</p>
+<p>
+The cluster displays a compact classical CD14 monocyte signature characterized by LYZ, LST1, TYROBP, CTSS, FCN1, S100A8, and S100A9. LYZ, LST1, TYROBP, and CTSS support myeloid lineage and phagocytic/lysosomal identity, whereas S100A8 and S100A9 indicate an alarmin-associated inflammatory state and FCN1 further supports monocyte phagocytic function. These markers are consistent with SPI1- and CEBPB-driven myeloid differentiation, with additional input from TYROBP-SYK ITAM signaling and NF-kB inflammatory activation. Importantly, the cluster lacks discriminating markers of CD16 monocytes (FCGR3A/MS4A7), neutrophils (FCGR3B/CSF3R/CXCR2/ELANE), and cDC2/DC3 (CD1C/FCER1A/CLEC10A), supporting its annotation as a CD14 monocyte rather than a closely related myeloid subset.
+</p>
+<p>
+<strong>Network evidence:</strong>
+</p>
+<p>
+The supplied markers form a coherent CD14 monocyte signature: LYZ, TYROBP, LST1, and CTSS indicate myeloid/phagocytic lineage, while S100A8, S100A9, and FCN1 indicate an inflammatory classical monocyte state. The refined network connects these markers to myeloid TFs SPI1 and CEBPB, inflammatory NF-κB factors, and TYROBP-SYK ITAM signaling. This supports CD14 monocyte over CD16 monocyte (lacks FCGR3A/MS4A7), neutrophil (lacks FCGR3B/CSF3R/CXCR2/ELANE), cDC2/DC3 (lacks CD1C/FCER1A/CLEC10A), and broad myeloid terms.
+</p>
+<details>
+<summary>
+Raw object print
+</summary>
+<pre><code>## Interpretation Result
+
+### Cluster: Monocyte
+
+**Conclusion:** CD14 monocyte
+
+### 1. Overview
+The cluster is best explained as a classical CD14 monocyte population. The marker set LYZ, S100A8, S100A9, FCN1, CTSS, TYROBP, and LST1 captures core myeloid identity, phagocytic/lysosomal activity, alarmin-associated inflammation, and ITAM signaling. The absence of distinguishing CD16 monocyte, neutrophil, cDC2/DC3, and broad myeloid markers supports a specific CD14 monocyte label rather than a related or overly broad alternative. 
+
+### 2. Regulatory Drivers
+- SPI1
+- CEBPB
+- NFKB1
+- RELA
+- SYK 
+
+### 3. Key Mechanisms
+The markers group into four coherent themes: (1) CD14 monocyte identity and myeloid differentiation, driven by SPI1/CEBPB and reflected by LYZ, LST1, TYROBP, and CTSS; (2) alarmin/calprotectin biology through S100A8 and S100A9, indicating an inflammatory classical monocyte state; (3) lysosomal-phagocytic function through FCN1 and CTSS; and (4) TYROBP-SYK ITAM signaling linked to NF-kB inflammatory activation. Together these modules support a classical CD14 monocyte phenotype rather than CD16 monocytes, neutrophils, or conventional dendritic cells. 
+
+### 4. Crosstalk &amp; Interactions
+TYROBP-SYK ITAM signaling can feed into NF-kB activation, connecting the myeloid identity module to inflammatory gene expression. SPI1 and CEBPB provide lineage competence for monocyte genes while NFKB1/RELA amplify the S100A8/S100A9 alarmin and FCN1/CTSS phagocytic-inflammatory program. This creates a self-reinforcing monocyte activation network in which lineage TFs, ITAM signaling, and NF-kB cooperate to maintain the observed CD14 monocyte state. 
+
+### 5. Hypothesis
+The cluster represents an inflammatory classical CD14 monocyte whose identity is maintained by SPI1/CEBPB-driven myeloid transcriptional programs and whose activation state is reinforced by TYROBP-SYK ITAM signaling and NF-kB-mediated alarmin/phagocytic gene expression. This explains the observed LYZ, S100A8, S100A9, FCN1, CTSS, TYROBP, and LST1 signature and argues against CD16 monocyte, neutrophil, cDC2/DC3, or nonspecific myeloid labels. 
+
+### 6. Narrative Draft
+The cluster displays a compact classical CD14 monocyte signature characterized by LYZ, LST1, TYROBP, CTSS, FCN1, S100A8, and S100A9. LYZ, LST1, TYROBP, and CTSS support myeloid lineage and phagocytic/lysosomal identity, whereas S100A8 and S100A9 indicate an alarmin-associated inflammatory state and FCN1 further supports monocyte phagocytic function. These markers are consistent with SPI1- and CEBPB-driven myeloid differentiation, with additional input from TYROBP-SYK ITAM signaling and NF-kB inflammatory activation. Importantly, the cluster lacks discriminating markers of CD16 monocytes (FCGR3A/MS4A7), neutrophils (FCGR3B/CSF3R/CXCR2/ELANE), and cDC2/DC3 (CD1C/FCER1A/CLEC10A), supporting its annotation as a CD14 monocyte rather than a closely related myeloid subset. 
+
+### 7. Refined Regulatory Network
+Key Interactions:
+  SPI1 -- LYZ (activation) - PU.1/SPI1 is a myeloid master TF and LYZ is a canonical PU.1-regulated myeloid gene; co-expression supports CD14 monocyte lineage.
+  SPI1 -- TYROBP (activation) - TYROBP/DAP12 is a myeloid adaptor with PU.1-dependent regulation and is co-expressed with SPI1 in CD14 monocytes.
+  SPI1 -- LST1 (activation) - LST1 is a monocyte-associated inflammatory gene in the PU.1/SPI1 myeloid program.
+  CEBPB -- FCN1 (activation) - C/EBPβ drives monocyte inflammatory genes; FCN1 is a monocyte marker co-expressed in this cluster.
+  CEBPB -- S100A8 (activation) - C/EBPβ regulates alarmin/calprotectin genes in inflammatory monocytes; S100A8 is a supplied marker.
+  CEBPB -- S100A9 (activation) - C/EBPβ regulates S100A9 in myeloid inflammatory states; S100A9 is co-expressed with S100A8.
+  NFKB1 -- S100A8 (activation) - NF-κB signaling induces S100A8/A9 alarmins in activated CD14 monocytes.
+  RELA -- S100A9 (activation) - RelA-containing NF-κB complexes promote inflammatory S100A9 expression in monocytes.
+  TYROBP -- SYK (binding) - TYROBP/DAP12 ITAM recruits and activates SYK; this ITAM module is characteristic of myeloid cells.
+  NFKB1 -- SYK (activation) - ITAM/SYK signaling downstream of TYROBP activates NF-κB, linking the marker module to inflammatory gene expression.
+  S100A8 -- S100A9 (binding) - S100A8 and S100A9 form the calprotectin heterodimer, a hallmark of inflammatory monocytes.
+
+**Network Evidence:**
+The supplied markers form a coherent CD14 monocyte signature: LYZ, TYROBP, LST1, and CTSS indicate myeloid/phagocytic lineage, while S100A8, S100A9, and FCN1 indicate an inflammatory classical monocyte state. The refined network connects these markers to myeloid TFs SPI1 and CEBPB, inflammatory NF-κB factors, and TYROBP-SYK ITAM signaling. This supports CD14 monocyte over CD16 monocyte (lacks FCGR3A/MS4A7), neutrophil (lacks FCGR3B/CSF3R/CXCR2/ELANE), cDC2/DC3 (lacks CD1C/FCER1A/CLEC10A), and broad myeloid terms. 
+</code></pre>
+</details>
+</div>
+</details>
+<details class="interpretation-report" open="">
+<summary>
+<strong>Interpretation — cluster NK_cell</strong> <span class="interpretation-confidence">(Not returned)</span>
+</summary>
+<div style="border: 1px solid #dee2e6; border-radius: .4rem; padding: 1rem; margin: .75rem 0 1rem 0;">
+<p>
+<strong>Overview:</strong>
+</p>
+<p>
+The marker panel describes a cytotoxic lymphocyte cluster dominated by Natural killer cell-associated genes plus a shared cytotoxic effector program. The strongest CellMarker enrichment is Natural killer cell (8/8 markers), supported by NK-discriminating markers such as XCL1/XCL2, FCGR3A and KLRD1. The cluster also strongly expresses the cytotoxic module NKG7, GNLY, PRF1 and GZMB, which explains secondary enrichment for Cytotoxic cell and CD8+ T cell. Because FCGR3A/CD16, KLRD1/CD94 and XCL1/XCL2 are more characteristic of NK cells than of conventional CD8+ T cells, the best label is Natural killer cell, with the caveat that the cytotoxic program is shared with cytotoxic T/NK-like lineages.
+</p>
+<p>
+<strong>Regulatory drivers:</strong>
+</p>
+<ul>
+<li>
+TBX21
+</li>
+<li>
+EOMES
+</li>
+<li>
+PRDM1
+</li>
+<li>
+RUNX3
+</li>
+<li>
+SYK
+</li>
+</ul>
+<p>
+<strong>Key mechanisms:</strong>
+</p>
+<p>
+The cluster resolves into three linked themes. First, an NK-lineage and receptor module is indicated by KLRD1/CD94, FCGR3A/CD16 and XCL1/XCL2. Second, a cytotoxic granule and exocytosis program is driven by NKG7, GNLY, PRF1 and GZMB, representing the shared effector arm of NK cells and cytotoxic CD8+ T cells. Third, FCGR3A-CD16/SYK activation signaling connects NK receptor engagement to cytotoxic granule release and effector function. The presence of NK-biased receptors and chemokines alongside the granule module favors NK cell identity over the closely related CD8+ cytotoxic T cell label.
+</p>
+<p>
+<strong>Crosstalk and interactions:</strong>
+</p>
+<p>
+TBX21/EOMES and PRDM1/RUNX3 feed into the shared cytotoxic granule module, while FCGR3A/CD16 signals through SYK to promote degranulation and effector responses. KLRD1/CD94 provides an NK receptor context that modulates activation, and XCL1/XCL2 secretion links the cytotoxic NK state to chemokine-mediated immune crosstalk, particularly recruitment of XCR1+ dendritic cells. CD8+ T cells can share NKG7/GNLY/PRF1/GZMB expression, but the combination of FCGR3A, KLRD1 and XCL1/XCL2 makes NK cell the more parsimonious label.
+</p>
+<p>
+<strong>Hypothesis:</strong>
+</p>
+<p>
+The cluster represents a cytotoxic Natural killer cell in which a TBX21/EOMES/PRDM1/RUNX3 regulatory circuit establishes NK-associated cytotoxic identity and granule effector capacity. FCGR3A/CD16-SYK activation signaling and KLRD1/CD94 receptor context further define an NK effector state, while XCL1/XCL2 secretion indicates chemokine-mediated crosstalk. The shared NKG7/GNLY/PRF1/GZMB program explains why Cytotoxic cell and CD8+ T cell terms are also enriched, but the NK-distinguishing markers support NK cell as the biological label.
+</p>
+<p>
+<strong>Narrative draft:</strong>
+</p>
+<p>
+The cluster is best annotated as a cytotoxic Natural killer cell. CellMarker enrichment strongly favors the Natural killer cell term, supported by NK-associated markers including XCL1/XCL2, FCGR3A and KLRD1, alongside the cytotoxic effector genes NKG7, GNLY, PRF1 and GZMB. The latter constitute a shared cytotoxic granule program that also explains enrichment for Cytotoxic cell and CD8+ T cell terms; however, the combination of FCGR3A/CD16, KLRD1/CD94 and NK chemokines is more consistent with an NK effector identity than with conventional CD8+ T cells. Regulatory inference places TBX21, EOMES, PRDM1 and RUNX3 upstream of the cytotoxic module, with FCGR3A-SYK signaling linking NK receptor engagement to degranulation. Thus the cluster most likely corresponds to an activated cytotoxic NK cell population.
+</p>
+<p>
+<strong>Network evidence:</strong>
+</p>
+<p>
+The refined sub-network centers on TBX21/EOMES/PRDM1/RUNX3 master regulators feeding the shared NK/CD8 cytotoxic granule module (NKG7, GNLY, PRF1, GZMB). NK-specific/strong markers KLRD1, FCGR3A, and XCL1/XCL2 connect to CD16/SYK activation and NK chemokine/effector programs, supporting Natural killer cell as the best label, with Cytotoxic cell and CD8+ T cell representing the shared cytotoxic program and closest competing lineage.
+</p>
+<details>
+<summary>
+Raw object print
+</summary>
+<pre><code>## Interpretation Result
+
+### Cluster: NK_cell
+
+**Conclusion:** Natural killer cell
+
+### 1. Overview
+The marker panel describes a cytotoxic lymphocyte cluster dominated by Natural killer cell-associated genes plus a shared cytotoxic effector program. The strongest CellMarker enrichment is Natural killer cell (8/8 markers), supported by NK-discriminating markers such as XCL1/XCL2, FCGR3A and KLRD1. The cluster also strongly expresses the cytotoxic module NKG7, GNLY, PRF1 and GZMB, which explains secondary enrichment for Cytotoxic cell and CD8+ T cell. Because FCGR3A/CD16, KLRD1/CD94 and XCL1/XCL2 are more characteristic of NK cells than of conventional CD8+ T cells, the best label is Natural killer cell, with the caveat that the cytotoxic program is shared with cytotoxic T/NK-like lineages. 
+
+### 2. Regulatory Drivers
+- TBX21
+- EOMES
+- PRDM1
+- RUNX3
+- SYK 
+
+### 3. Key Mechanisms
+The cluster resolves into three linked themes. First, an NK-lineage and receptor module is indicated by KLRD1/CD94, FCGR3A/CD16 and XCL1/XCL2. Second, a cytotoxic granule and exocytosis program is driven by NKG7, GNLY, PRF1 and GZMB, representing the shared effector arm of NK cells and cytotoxic CD8+ T cells. Third, FCGR3A-CD16/SYK activation signaling connects NK receptor engagement to cytotoxic granule release and effector function. The presence of NK-biased receptors and chemokines alongside the granule module favors NK cell identity over the closely related CD8+ cytotoxic T cell label. 
+
+### 4. Crosstalk &amp; Interactions
+TBX21/EOMES and PRDM1/RUNX3 feed into the shared cytotoxic granule module, while FCGR3A/CD16 signals through SYK to promote degranulation and effector responses. KLRD1/CD94 provides an NK receptor context that modulates activation, and XCL1/XCL2 secretion links the cytotoxic NK state to chemokine-mediated immune crosstalk, particularly recruitment of XCR1+ dendritic cells. CD8+ T cells can share NKG7/GNLY/PRF1/GZMB expression, but the combination of FCGR3A, KLRD1 and XCL1/XCL2 makes NK cell the more parsimonious label. 
+
+### 5. Hypothesis
+The cluster represents a cytotoxic Natural killer cell in which a TBX21/EOMES/PRDM1/RUNX3 regulatory circuit establishes NK-associated cytotoxic identity and granule effector capacity. FCGR3A/CD16-SYK activation signaling and KLRD1/CD94 receptor context further define an NK effector state, while XCL1/XCL2 secretion indicates chemokine-mediated crosstalk. The shared NKG7/GNLY/PRF1/GZMB program explains why Cytotoxic cell and CD8+ T cell terms are also enriched, but the NK-distinguishing markers support NK cell as the biological label. 
+
+### 6. Narrative Draft
+The cluster is best annotated as a cytotoxic Natural killer cell. CellMarker enrichment strongly favors the Natural killer cell term, supported by NK-associated markers including XCL1/XCL2, FCGR3A and KLRD1, alongside the cytotoxic effector genes NKG7, GNLY, PRF1 and GZMB. The latter constitute a shared cytotoxic granule program that also explains enrichment for Cytotoxic cell and CD8+ T cell terms; however, the combination of FCGR3A/CD16, KLRD1/CD94 and NK chemokines is more consistent with an NK effector identity than with conventional CD8+ T cells. Regulatory inference places TBX21, EOMES, PRDM1 and RUNX3 upstream of the cytotoxic module, with FCGR3A-SYK signaling linking NK receptor engagement to degranulation. Thus the cluster most likely corresponds to an activated cytotoxic NK cell population. 
+
+### 7. Refined Regulatory Network
+Key Interactions:
+  TBX21 -- NKG7 (activation) - T-bet (TBX21) is a master TF for NK/cytotoxic effector cells and promotes cytotoxic granule genes including NKG7.
+  EOMES -- GNLY (activation) - Eomesodermin drives cytotoxic granule gene expression, including granulysin, in NK and CD8+ cytotoxic cells.
+  PRDM1 -- PRF1 (activation) - Blimp-1 (PRDM1) promotes terminal cytotoxic differentiation and perforin expression.
+  RUNX3 -- GZMB (activation) - RUNX3 is required for cytotoxic effector gene expression including granzyme B.
+  FCGR3A -- SYK (activation) - CD16 (FCGR3A) signals through immunoreceptor tyrosine-based activation motifs to activate SYK.
+  SYK -- NKG7 (activation) - SYK downstream of CD16/NK activation receptors contributes to cytotoxic granule mobilization and NKG7-associated effector responses.
+  KLRD1 -- NKG7 (modulation) - KLRD1/CD94 is an NK receptor that modulates NK cytotoxic activation and is co-expressed with effector genes such as NKG7.
+  PRDM1 -- XCL1 (activation) - PRDM1-associated effector differentiation supports chemokine XCL1 expression in cytotoxic NK cells.
+  TBX21 -- XCL2 (activation) - T-bet drives NK effector/chemokine programs including XCL2 in activated cytotoxic cells.
+  GNLY -- PRF1 (cooperation) - Granulysin and perforin cooperate in cytotoxic granule-mediated killing.
+
+**Network Evidence:**
+The refined sub-network centers on TBX21/EOMES/PRDM1/RUNX3 master regulators feeding the shared NK/CD8 cytotoxic granule module (NKG7, GNLY, PRF1, GZMB). NK-specific/strong markers KLRD1, FCGR3A, and XCL1/XCL2 connect to CD16/SYK activation and NK chemokine/effector programs, supporting Natural killer cell as the best label, with Cytotoxic cell and CD8+ T cell representing the shared cytotoxic program and closest competing lineage. 
+</code></pre>
+</details>
+</div>
+</details>
+<details class="interpretation-report" open="">
+<summary>
+<strong>Interpretation — cluster T_cell</strong> <span class="interpretation-confidence">(Not returned)</span>
+</summary>
+<div style="border: 1px solid #dee2e6; border-radius: .4rem; padding: 1rem; margin: .75rem 0 1rem 0;">
+<p>
+<strong>Overview:</strong>
+</p>
+<p>
+The cluster expresses canonical T-cell lineage markers CD3D, CD3E and TRBC1 together with CCR7, IL7R, LTB and MAL, a combination most consistent with naive T cells. CCR7 and MAL favor a naive rather than effector state, while IL7R and LTB support naive T-cell homing, survival and costimulation. Because no CD4 or CD8 lineage markers are present, the cluster cannot be resolved as naive CD4 versus naive CD8 T cells; memory CD8 T cells remain a closely related comparator but are less well supported by the naive-associated markers.
+</p>
+<p>
+<strong>Regulatory drivers:</strong>
+</p>
+<ul>
+<li>
+CCR7
+</li>
+<li>
+IL7R
+</li>
+<li>
+MAL
+</li>
+<li>
+LTB
+</li>
+<li>
+CD3D
+</li>
+</ul>
+<p>
+<strong>Key mechanisms:</strong>
+</p>
+<p>
+The TCR/CD3 signaling complex, represented by CD3D, CD3E and TRBC1, establishes T-cell lineage and antigen-receptor competence. A naive T-cell homing and survival module, represented by CCR7, IL7R and MAL, supports lymph-node homing, survival and a naive/resting state. An LTB-linked lymphotoxin/NF-kB costimulation module supports T-cell maintenance and activation readiness. The absence of CD4, CD8A/CD8B, cytotoxic, Treg and NK markers prevents resolution of naive CD4 versus naive CD8 lineage and argues against effector, Treg or NK/NKT identities.
+</p>
+<p>
+<strong>Crosstalk and interactions:</strong>
+</p>
+<p>
+The TCR/CD3 complex provides lineage identity and signal-transduction capability, while CCR7/IL7R/MAL and LTB/NF-kB modules maintain the naive T-cell state and survival program. CCR7 and MAL are particularly consistent with naive biology and are less expected on effector T cells. LTB may integrate with NF-kB signaling to support costimulation and survival. However, the network lacks CD4/CD8 lineage nodes, so the naive CD4 and naive CD8 possibilities remain unresolved and memory CD8 is retained only as a closely related comparator.
+</p>
+<p>
+<strong>Hypothesis:</strong>
+</p>
+<p>
+The cluster is a naive T-cell population, most likely naive CD4 or naive CD8 T cells, driven by TCR/CD3 signaling plus a CCR7/IL7R/MAL homing-survival program and LTB-associated costimulation. The biological meaning is that these cells are circulating or lymph-node-homing naive T cells poised for antigen encounter, but the current marker panel cannot determine CD4 versus CD8 lineage.
+</p>
+<p>
+<strong>Narrative draft:</strong>
+</p>
+<p>
+The cluster shows a clear T-cell identity through CD3D, CD3E and TRBC1, and its phenotype is dominated by CCR7, IL7R, LTB and MAL. CCR7 and MAL are characteristic of naive T cells, whereas IL7R and LTB support naive T-cell survival and costimulation. Enrichment for naive CD4 and naive CD8 T-cell terms is therefore consistent with the marker profile, and memory CD8 T cells remain a related but less favored comparator. Because the panel lacks CD4 and CD8 lineage markers, the most defensible interpretation is a naive T-cell cluster with unresolved CD4 versus CD8 lineage.
+</p>
+<p>
+<strong>Network evidence:</strong>
+</p>
+<p>
+The refined network links CD3D/CD3E/TRBC1 to TCR/CD3 signaling and connects IL7R, CCR7, MAL, and LTB into a naive T-cell homing/survival program. CCR7 and MAL are especially consistent with a naive rather than effector/memory state, while IL7R and LTB support naive T-cell maintenance. The network does not contain CD4 or CD8 lineage markers, so it supports a naive T-cell identity but cannot resolve CD4 versus CD8; the supplied naive CD4 and naive CD8 pathway terms are therefore retained as unresolved lineage possibilities, with memory CD8 as a closely related comparator.
+</p>
+<details>
+<summary>
+Raw object print
+</summary>
+<pre><code>## Interpretation Result
+
+### Cluster: T_cell
+
+**Conclusion:** Naive T cell (CD4 or CD8 unresolved)
+
+### 1. Overview
+The cluster expresses canonical T-cell lineage markers CD3D, CD3E and TRBC1 together with CCR7, IL7R, LTB and MAL, a combination most consistent with naive T cells. CCR7 and MAL favor a naive rather than effector state, while IL7R and LTB support naive T-cell homing, survival and costimulation. Because no CD4 or CD8 lineage markers are present, the cluster cannot be resolved as naive CD4 versus naive CD8 T cells; memory CD8 T cells remain a closely related comparator but are less well supported by the naive-associated markers. 
+
+### 2. Regulatory Drivers
+- CCR7
+- IL7R
+- MAL
+- LTB
+- CD3D 
+
+### 3. Key Mechanisms
+The TCR/CD3 signaling complex, represented by CD3D, CD3E and TRBC1, establishes T-cell lineage and antigen-receptor competence. A naive T-cell homing and survival module, represented by CCR7, IL7R and MAL, supports lymph-node homing, survival and a naive/resting state. An LTB-linked lymphotoxin/NF-kB costimulation module supports T-cell maintenance and activation readiness. The absence of CD4, CD8A/CD8B, cytotoxic, Treg and NK markers prevents resolution of naive CD4 versus naive CD8 lineage and argues against effector, Treg or NK/NKT identities. 
+
+### 4. Crosstalk &amp; Interactions
+The TCR/CD3 complex provides lineage identity and signal-transduction capability, while CCR7/IL7R/MAL and LTB/NF-kB modules maintain the naive T-cell state and survival program. CCR7 and MAL are particularly consistent with naive biology and are less expected on effector T cells. LTB may integrate with NF-kB signaling to support costimulation and survival. However, the network lacks CD4/CD8 lineage nodes, so the naive CD4 and naive CD8 possibilities remain unresolved and memory CD8 is retained only as a closely related comparator. 
+
+### 5. Hypothesis
+The cluster is a naive T-cell population, most likely naive CD4 or naive CD8 T cells, driven by TCR/CD3 signaling plus a CCR7/IL7R/MAL homing-survival program and LTB-associated costimulation. The biological meaning is that these cells are circulating or lymph-node-homing naive T cells poised for antigen encounter, but the current marker panel cannot determine CD4 versus CD8 lineage. 
+
+### 6. Narrative Draft
+The cluster shows a clear T-cell identity through CD3D, CD3E and TRBC1, and its phenotype is dominated by CCR7, IL7R, LTB and MAL. CCR7 and MAL are characteristic of naive T cells, whereas IL7R and LTB support naive T-cell survival and costimulation. Enrichment for naive CD4 and naive CD8 T-cell terms is therefore consistent with the marker profile, and memory CD8 T cells remain a related but less favored comparator. Because the panel lacks CD4 and CD8 lineage markers, the most defensible interpretation is a naive T-cell cluster with unresolved CD4 versus CD8 lineage. 
+
+### 7. Refined Regulatory Network
+Key Interactions:
+  CD3D -- CD3E (binding) - CD3D and CD3E are canonical components of the TCR/CD3 complex and co-occur as T-cell lineage markers.
+  MAL -- CD3E (activation) - MAL is a lipid-raft-associated protein that facilitates TCR/CD3 signal transduction in T cells.
+  IL7R -- CCR7 (activation) - IL-7 receptor signaling supports naive T-cell survival and is associated with maintenance of the naive homing program including CCR7.
+  MAL -- CCR7 (co-expression) - CCR7 and MAL are co-expressed in naive T cells and support lymphoid homing and naive T-cell identity.
+  IL7R -- LTB (co-expression) - LTB and IL7R are expressed in naive T cells and contribute to survival/costimulatory programs; their co-expression supports a naive T-cell module.
+  IL7R -- CD3E (co-expression) - CD3E marks TCR-bearing T cells while IL7R marks naive/survival-associated T cells, together supporting a naive T-cell state.
+
+**Network Evidence:**
+The refined network links CD3D/CD3E/TRBC1 to TCR/CD3 signaling and connects IL7R, CCR7, MAL, and LTB into a naive T-cell homing/survival program. CCR7 and MAL are especially consistent with a naive rather than effector/memory state, while IL7R and LTB support naive T-cell maintenance. The network does not contain CD4 or CD8 lineage markers, so it supports a naive T-cell identity but cannot resolve CD4 versus CD8; the supplied naive CD4 and naive CD8 pathway terms are therefore retained as unresolved lineage possibilities, with memory CD8 as a closely related comparator. 
+</code></pre>
+</details>
+</div>
+</details>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>When the book is rendered without <code>DEEPSEEK_API_KEY</code>, the two chunks above are skipped and the rest of the chapter still renders. When the key is present, a render performs a real DeepSeek call; keep the cache enabled for ordinary builds and clear <code>interpretation_cache/</code> deliberately when a fresh report is wanted.</p>
+</div>
+</div>
+</div>
+<!-- The previous pasted annotation report was removed; the live DeepSeek output above is the maintained example. -->
+</section>
+</section>
+<section id="extended-evidence-inputs" class="level2" data-number="37.2">
+<h2 data-number="37.2" class="anchored" data-anchor-id="extended-evidence-inputs"><span class="header-section-number">37.2</span> Extended evidence inputs</h2>
+<p><code>interpret_agent()</code> applies three sequential stages to an interpretation request:</p>
+<ol type="1">
+<li><strong>Term curation</strong> selects and organizes the supplied enrichment terms in the stated biological context; it does not rerun the enrichment test.</li>
+<li><strong>Evidence inspection</strong> combines the result object with optional gene-level changes and interaction data to identify genes or modules that support each term.</li>
+<li><strong>Narrative drafting</strong> writes the checked inputs into the structured interpretation fields used by the report and plotting methods.</li>
+</ol>
+<p>The implementation refers to these stages as <strong>Cleaner</strong>, <strong>Detective</strong>, and <strong>Storyteller</strong>. They are components of one shared-model pipeline, not separate statistical analyses. The stages share one evidence bundle, and their output remains a model-generated draft that should be checked against the original result object.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>context <span class="ot">&lt;-</span> <span class="st">"scRNA-seq analysis of CD8+ T cells in tumor microenvironment, comparing exhausted and naive states."</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">interpret_agent</span>(edo, <span class="at">context =</span> context)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="ppi-and-expression-evidence" class="level2" data-number="37.3">
+<h2 data-number="37.3" class="anchored" data-anchor-id="ppi-and-expression-evidence"><span class="header-section-number">37.3</span> PPI and expression evidence</h2>
+<p>Set <code>add_ppi = TRUE</code> to request protein interactions from STRING. Pass a named <code>gene_fold_change</code> vector to retain expression direction in the interpretation. These inputs add network and expression evidence; they do not establish pathway activity or causality.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepare a named vector of fold changes</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>gene_list <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"CD8A"</span> <span class="ot">=</span> <span class="fl">2.5</span>, <span class="st">"PDCD1"</span> <span class="ot">=</span> <span class="fl">1.8</span>, <span class="st">"GZMB"</span> <span class="ot">=</span> <span class="fl">3.2</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">interpret</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    edo,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">add_ppi =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">gene_fold_change =</span> gene_list</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="prior-labels-and-hierarchical-inputs" class="level2" data-number="37.4">
+<h2 data-number="37.4" class="anchored" data-anchor-id="prior-labels-and-hierarchical-inputs"><span class="header-section-number">37.4</span> Prior labels and hierarchical inputs</h2>
+<p>For cell-type annotation, <code>prior</code> supplies an existing label for comparison. The returned annotation can agree with, refine, or disagree with that label; inspect the markers and enrichment terms before accepting a change.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>my_priors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"T_cell"</span> <span class="ot">=</span> <span class="st">"T cells"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">interpret_agent</span>(</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    edo,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">prior =</span> my_priors,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">context =</span> <span class="st">"Which cell type does each cluster most likely correspond to?"</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>prior_verdict</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>interpret_hierarchical()</code> accepts major- and minor-cluster enrichment objects together with a mapping. It constrains each minor-cluster interpretation to the supplied major-cluster context; the mapping itself must be checked against the experimental design.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cluster_mapping <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SubCluster1_1"</span> <span class="ot">=</span> <span class="st">"MajorCluster1"</span>,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SubCluster1_2"</span> <span class="ot">=</span> <span class="st">"MajorCluster1"</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SubCluster2_1"</span> <span class="ot">=</span> <span class="st">"MajorCluster2"</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>cluster_mapping</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  SubCluster1_1   SubCluster1_2   SubCluster2_1 
+"MajorCluster1" "MajorCluster1" "MajorCluster2" </code></pre>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>res_hier <span class="ot">&lt;-</span> <span class="fu">interpret_hierarchical</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">x_minor =</span> enrich_minor,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">x_major =</span> enrich_major,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">mapping =</span> cluster_mapping</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="when-enrichment-returns-no-terms" class="level2" data-number="37.5">
+<h2 data-number="37.5" class="anchored" data-anchor-id="when-enrichment-returns-no-terms"><span class="header-section-number">37.5</span> When enrichment returns no terms</h2>
+<p>When a result has no enriched terms, <code>interpret_agent()</code> can be given the input genes and optional PPI data. The implementation warns that no significant pathways were found, passes the raw genes to the Detective and Storyteller stages, and marks the returned object with <code>data_source = "gene_list_only"</code>. The output should therefore be reported as a gene-based hypothesis; its confidence is taken from the returned object rather than assigned a fixed value.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">interpret_agent</span>(tough_genes, <span class="at">add_ppi =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="visualization-of-interpretation-objects" class="level2" data-number="37.6">
+<h2 data-number="37.6" class="anchored" data-anchor-id="visualization-of-interpretation-objects"><span class="header-section-number">37.6</span> Visualization of interpretation objects</h2>
+<p>The <code>plot()</code> method displays relationships stored in an interpretation object. When the returned object contains them, the plot can distinguish key drivers, activation or inhibition labels, and physical interactions. These labels are model outputs and require review against the supplied expression and interaction evidence.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The complete hand-off is:</p>
+<pre class="text"><code>enrichment result → optional fold-change/PPI/prior evidence
+                  → interpretation object → report or plot</code></pre>
+<p>The final report and plot are views of the interpretation object. They do not constitute a second enrichment test, and interaction edges remain external supporting evidence.</p>
+</section>
+<section id="operational-checks" class="level2" data-number="37.7">
+<h2 data-number="37.7" class="anchored" data-anchor-id="operational-checks"><span class="header-section-number">37.7</span> Operational checks</h2>
+<p><code>context</code> should identify the experiment, biological setting, contrast direction, and any relevant cell-type or tissue resolution. <code>interpret()</code> cannot infer these details from pathway names alone.</p>
+<p>A weak context names only the assay:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>context <span class="ot">&lt;-</span> <span class="st">"scRNA-seq of T cells"</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>context</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "scRNA-seq of T cells"</code></pre>
+</div>
+</div>
+<p>A strong context answers six questions in one or two sentences:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Species and tissue</td>
+<td style="text-align: left;">human breast tumour, bulk tissue</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Disease / biological setting</td>
+<td style="text-align: left;">breast carcinoma, tumour grade</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Experimental design</td>
+<td style="text-align: left;">200 samples from the MAINZ cohort</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Contrast tested, and its direction</td>
+<td style="text-align: left;">grade III vs.&nbsp;grade I; positive values are higher in grade III</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cell type / composition</td>
+<td style="text-align: left;">bulk tissue, no cell-type resolution</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hypothesis under test</td>
+<td style="text-align: left;">progression involves loss of epithelial differentiation and ECM remodelling</td>
+</tr>
+</tbody>
+</table>
+<p>Written out, that is still only a few lines:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>context <span class="ot">&lt;-</span> <span class="fu">paste</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Human breast-cancer transcriptome (MAINZ cohort, bulk tumour tissue, 200"</span>,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"samples). Genes are ranked by the log2 ratio of geometric-mean expression in"</span>,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"grade III versus grade I tumours, so positive values are higher in the"</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"higher-grade tumours. No cell-type resolution is available. Hypothesis:"</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"progression from grade I to grade III involves loss of epithelial"</span>,</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"differentiation and increased extracellular-matrix remodelling."</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>context</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Human breast-cancer transcriptome (MAINZ cohort, bulk tumour tissue, 200 samples). Genes are ranked by the log2 ratio of geometric-mean expression in grade III versus grade I tumours, so positive values are higher in the higher-grade tumours. No cell-type resolution is available. Hypothesis: progression from grade I to grade III involves loss of epithelial differentiation and increased extracellular-matrix remodelling."</code></pre>
+</div>
+</div>
+<p>Two rules of thumb follow. First, state the <strong>direction of the contrast</strong> – “A vs.&nbsp;B” without saying which side is up is a common way to get a report with the regulation backwards. Second, <strong>do not put the answer in the context</strong>: if you write “we expect apoptosis to be suppressed”, the model will often agree with you regardless of the data. Describe the design, not the conclusion you are hoping for. (If your data are from single cells, add the cell type or the compartment the cluster belongs to; for bulk tissue, saying that no cell-type resolution exists is more useful than omitting the point.)</p>
+<section id="choosing-a-model-and-switching-provider" class="level3" data-number="37.7.1">
+<h3 data-number="37.7.1" class="anchored" data-anchor-id="choosing-a-model-and-switching-provider"><span class="header-section-number">37.7.1</span> Choosing a Model and Switching Provider</h3>
+<p>Model selection is delegated to <code>aisdk</code>. <code>interpret()</code> itself has no model registry and no provider logic: when <code>model</code> is left at its default (<code>NULL</code>) it uses whatever <code>aisdk</code> currently considers the default, and <code>model = "provider:model"</code> overrides that default for a single call.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(aisdk)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Session-wide default, used by every interpret() call that omits `model`</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set_model</span>(<span class="st">"deepseek:deepseek-v4-flash"</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">get_model</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Calls that omit <code>model</code> use the session-wide setting selected with <code>set_model()</code>. Pass <code>model</code> for a one-off provider or model.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">interpret</span>(edo, <span class="at">model =</span> <span class="st">"openai:gpt-4o"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Credentials follow the same rule. <code>aisdk</code> reads each provider’s key from an environment variable: <code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code> and <code>GEMINI_API_KEY</code> for the three providers bundled with <code>aisdk</code>, and the corresponding variable for the adapters in <code>aisdk.providers</code> (for example <code>DEEPSEEK_API_KEY</code>, which is what this chapter uses). Put the key in a project <code>.Renviron</code> or export it in the shell; <code>interpret()</code> never takes a key argument. If you never call <code>set_model()</code>, <code>aisdk</code> falls back to its built-in default, <code>openai:gpt-4o</code> – which is why the examples you may have seen elsewhere appear to use GPT-4o by default.</p>
+<p><code>aisdk</code> ships a catalogue of the providers and models it knows about:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list_models</span>()            <span class="co"># every provider and model aisdk knows about</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list_models</span>(<span class="st">"openai"</span>)    <span class="co"># just one provider</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Model choice affects latency, cost, context capacity, and output variability. Fix the model when comparing reports, because different models can produce different summaries from the same input.</p>
+</section>
+<section id="multi-model-and-consensus-workflows" class="level3" data-number="37.7.2">
+<h3 data-number="37.7.2" class="anchored" data-anchor-id="multi-model-and-consensus-workflows"><span class="header-section-number">37.7.2</span> Multi-Model and Consensus Workflows</h3>
+<p>There is <strong>no built-in consensus or ensemble mode</strong> in <code>interpret()</code> or <code>interpret_agent()</code>. A call goes to exactly one model. <code>interpret_agent()</code> is a multi-<em>agent</em> pipeline, not a multi-<em>model</em> one: its three agents share a single model.</p>
+<p>What you <em>can</em> do today is run the same input through several models and compare the reports yourself. Because <code>model =</code> is a per-call argument, this needs no extra machinery:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>res_deepseek <span class="ot">&lt;-</span> <span class="fu">interpret</span>(edo, <span class="at">model =</span> <span class="st">"deepseek:deepseek-v4-flash"</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>res_gpt      <span class="ot">&lt;-</span> <span class="fu">interpret</span>(edo, <span class="at">model =</span> <span class="st">"openai:gpt-4o"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each call is a separate, billable request, and the two reports will not be identical even for the same model (see below). A pragmatic middle ground is to use one model to write the report and a second, independent call only to <em>criticise</em> it: ask a different model whether every gene and pathway named in the narrative is actually present in the input table. That is a manual workflow, but it catches the most common failure mode – plausible-sounding genes that were never in the data. For provider failover, <code>aisdk</code> provides <code>generate_text_fallback()</code> for its own generation calls, but <code>interpret()</code> does not expose a fallback argument.</p>
+</section>
+<section id="practical-guidance-and-pitfalls" class="level3" data-number="37.7.3">
+<h3 data-number="37.7.3" class="anchored" data-anchor-id="practical-guidance-and-pitfalls"><span class="header-section-number">37.7.3</span> Practical Guidance and Pitfalls</h3>
+<p><strong>Non-determinism.</strong> <code>interpret()</code> samples at <code>temperature = 0.3</code> by default, so two calls with identical input will differ in wording and occasionally in emphasis. This is expected, not a bug. It has a direct consequence for reproducible builds: Quarto’s chunk cache (<code>cache: true</code>) is what keeps the published page stable – the LLM call runs once and its output is reused on later renders. Clear the cache and you will get a different report. If you need the exact same text in two places, cache the object and reuse it.</p>
+<p><strong>Unsupported entities.</strong> The model is instructed to ground claims in the supplied table, but it can still produce incorrect output. Before quoting a report, check that every gene named in the narrative appears in the <code>geneID</code> (or, for GSEA, <code>core_enrichment</code>) column and every pathway named appears in <code>Description</code>. If <code>add_ppi = TRUE</code>, identify the cited edges as STRING evidence, not measurements from the experiment.</p>
+<p><strong><code>n_pathways</code>.</strong> Only the top <code>n_pathways</code> terms (default 20) are sent to the model, ordered by adjusted p-value (<code>p.adjust</code>, falling back to <code>pvalue</code>). Raising it gives the model more to work with but dilutes the signal and enlarges the prompt; lowering it forces a tighter focus. For a <code>compareClusterResult</code>, <code>interpret()</code> splits the result by cluster and returns one report per cluster, so the number of calls – and the cost – scales with the number of clusters, not with <code>n_pathways</code>.</p>
+<p><strong><code>max_tokens</code>.</strong> The default is 8192. Reasoning models spend part of that budget deliberating before they emit the JSON, and if they run out, the reply is truncated and cannot be parsed; the symptom is a warning mentioning <code>finish_reason: length</code> and a placeholder report. If you hit it, raise <code>max_tokens</code> (the diagnostic suggests 16384 or more) or switch to a model that does not reason before answering.</p>
+<p><strong>Seeing the cost.</strong> <code>interpret()</code> returns only the parsed report; token usage is not part of the returned object. Run with <code>verbose = TRUE</code> to print the raw response and the prompt/completion/total token counts – the practical way to watch spend while you tune <code>n_pathways</code> and <code>max_tokens</code>.</p>
+<p><strong><code>add_ppi</code>.</strong> Setting <code>add_ppi = TRUE</code> queries STRING for the genes in the top terms and injects the edge list into the prompt, which lets the model identify functional modules from individual genes. It requires network access, adds latency, and is a second failure point; the query is wrapped so that a STRING outage degrades to “no network evidence” instead of an error. Leave it at its default (<code>FALSE</code>) unless module-level reasoning is what you need.</p>
+<p><strong><code>gene_fold_change</code>.</strong> Passing a named numeric vector of log fold changes adds the direction of regulation to the prompt. Note the limitation: the helper intersects your vector with the genes in the result’s <code>geneID</code> column, and a <code>gseaResult</code> table has no <code>geneID</code> column (it carries <code>core_enrichment</code> instead). So <code>gene_fold_change</code> is used for over-representation results (<code>enrichResult</code>, <code>compareClusterResult</code>) and silently ignored for GSEA results – which is harmless, because a GSEA result already encodes direction in the sign of its enrichment score.</p>
+<p><strong>Ranking.</strong> For over-representation results the terms are ordered by <code>p.adjust</code>; for GSEA the direction the model sees is the sign of <code>NES</code>. If your GSEA ranked list was built so that positive means “up in the condition of interest”, say so in <code>context</code> – otherwise the model has to guess the orientation.</p>
+<p>Treat the output as an unverified draft. Check every gene and pathway named in the narrative against the input table; then assess whether each mechanistic statement has supporting evidence.</p>
+</section>
+</section>
+<section id="worked-example-from-enrichment-to-a-report" class="level2" data-number="37.8">
+<h2 data-number="37.8" class="anchored" data-anchor-id="worked-example-from-enrichment-to-a-report"><span class="header-section-number">37.8</span> Worked Example: From Enrichment to a Report</h2>
+<p>This example builds a GSEA result offline from the <code>geneList</code> shipped with <code>DOSE</code>, passes a defined <code>context</code> to <code>interpret()</code>, and renders the returned report. The <code>interpret_agent()</code> example above is disabled because it makes multiple model calls.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(clusterProfiler)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(org.Hs.eg.db)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(geneList, <span class="at">package =</span> <span class="st">"DOSE"</span>)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="co"># A real enrichment result, computed offline: GSEA over GO cellular components.</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="co"># geneList is the DOSE demo list -- log2 ratios of grade III vs. grade I tumours</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="co"># from the MAINZ breast-cancer cohort.</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>gse <span class="ot">&lt;-</span> <span class="fu">gseGO</span>(</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneList      =</span> geneList,</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">OrgDb         =</span> org.Hs.eg.db,</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">keyType       =</span> <span class="st">"ENTREZID"</span>,</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">ont           =</span> <span class="st">"CC"</span>,</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">minGSSize     =</span> <span class="dv">15</span>,</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">maxGSSize     =</span> <span class="dv">100</span>,</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">eps           =</span> <span class="dv">0</span>,</span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">pvalueCutoff  =</span> <span class="fl">0.05</span>,</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">pAdjustMethod =</span> <span class="st">"BH"</span></span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a><span class="co"># A context that names the species, tissue, design, contrast and hypothesis.</span></span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>context <span class="ot">&lt;-</span> <span class="fu">paste</span>(</span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Human breast-cancer transcriptome (MAINZ cohort, bulk tumour tissue)."</span>,</span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Genes are ranked by the log2 ratio of geometric-mean expression in grade"</span>,</span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">"III versus grade I tumours, so positive values are higher in the"</span>,</span>
+<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"higher-grade tumours. Hypothesis: progression from grade I to grade III"</span>,</span>
+<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"involves loss of epithelial differentiation and increased"</span>,</span>
+<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"extracellular-matrix remodelling."</span></span>
+<span id="cb23-29"><a href="#cb23-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-30"><a href="#cb23-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-31"><a href="#cb23-31" aria-hidden="true" tabindex="-1"></a>report <span class="ot">&lt;-</span> <span class="fu">interpret</span>(gse, <span class="at">context =</span> context, <span class="at">n_pathways =</span> <span class="dv">15</span>)</span>
+<span id="cb23-32"><a href="#cb23-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-33"><a href="#cb23-33" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">interpret_failed</span>(report)) {</span>
+<span id="cb23-34"><a href="#cb23-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">"interpret() returned no report -- check the API key and quota:</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb23-35"><a href="#cb23-35" aria-hidden="true" tabindex="-1"></a>         report<span class="sc">$</span>overview)</span>
+<span id="cb23-36"><a href="#cb23-36" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb23-37"><a href="#cb23-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-38"><a href="#cb23-38" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">render_interpretation_blocks</span>(report), <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="interpretation-report" open="">
+<summary>
+<strong>Interpretation — cluster Default</strong> <span class="interpretation-confidence">(Not returned)</span>
+</summary>
+<div style="border: 1px solid #dee2e6; border-radius: .4rem; padding: 1rem; margin: .75rem 0 1rem 0;">
+<p>
+<strong>Overview:</strong>
+</p>
+<p>
+The enrichment results separate high-grade breast tumours into two major contrasting programmes. Negative enrichment in grade III versus grade I is dominated by extracellular-matrix and basement-membrane differentiation terms, including elastic fiber, solid phase of basement membrane, non-collagenous component of basement membrane, gel phase of interstitial matrix, collagen trimer and complex of collagen trimers, with core genes such as ELN, FBLN5, LTBP3/4, COL4A5/6, LAMA2/3/4, LAMB1/2, NID1/2, HSPG2, DCN, LUM, OGN and VCAN. Positive enrichment in grade III is dominated by mitotic and proliferative machinery, including spindle midzone, spindle microtubule, outer kinetochore, kinesin complex and condensed nuclear chromosome, with PLK1, AURKA, AURKB, CDK1, CCNB1, BIRC5, NDC80, BUB1B and kinesins, as well as proteasome complex, immunoglobulin complex and specific granule lumen. Thus, grade progression is associated with loss of differentiated ECM/basement-membrane/elastic-fiber architecture and gain of mitotic, proteostatic and immune/granule programmes.
+</p>
+<p>
+<strong>Regulatory drivers:</strong>
+</p>
+<ul>
+<li>
+No transcription-factor or upstream-regulator enrichment term is present in the supplied results, so the strongest supported regulatory drivers are pathway-embedded master kinases and checkpoint proteins rather than named TFs. These include PLK1, AURKA, AURKB, CDK1, CHEK1 and NEK2, together with BIRC5, CCNB1, NDC80, BUB1B and ZWINT, all co-enriched in spindle midzone, spindle microtubule, outer kinetochore and condensed nuclear chromosome. Their coordinated positive enrichment supports increased mitotic kinase/checkpoint activity in grade III. On the ECM side, downregulated elastic-fiber and basement-membrane components include LOXL2, LOXL1, LTBP2/3/4, FBLN5/1/2, EFEMP1/2, DCN, LUM, OGN and ASPN, consistent with loss of matrix-assembly and matrix-crosslinking regulators. Immune/granule regulators include SYK and CD79B within the immunoglobulin complex and HPSE, ELANE and CXCL1 within specific granule lumen.
+</li>
+</ul>
+<p>
+<strong>Key mechanisms:</strong>
+</p>
+<p>
+Major theme 1 is loss of differentiated ECM and basement-membrane architecture in higher-grade tumours: elastic fiber (LOXL2, ELN, FBLN5, LTBP3/4, COL6A1/A3, MFAP3/4/5), solid phase of basement membrane (COL4A6, LAMA2/3/4, LAMB1/2, NID1/2, HSPG2, PXDN, SPARC, POSTN), non-collagenous component of basement membrane, gel phase of interstitial matrix (LUM, PRELP, VCAN, BGN, ECM2, FMOD, DCN, OMD, CHAD, ASPN, OGN), collagen trimer and complex of collagen trimers (COL1A1/2, COL3A1, COL5A1/2/3, COL6A1/2/3, COL8A1/2, COL14A1, COL16A1 and others). Major theme 2 is increased mitotic/proliferative machinery: spindle midzone (CDCA8, KIF18A/B, BIRC5, AURKB, PRC1, AURKA, PLK1, RACGAP1), spindle microtubule (CENPE, SKA1, CDK1, KIF11, AURKA/B, PLK1), outer kinetochore (NDC80, SKA1, CCNB1, PLK1, BUB1B, ZWINT, SPC25, BUB1, CENPF, DSN1), kinesin complex and condensed nuclear chromosome (NCAPH, NEK2, NCAPG, CHEK1, PLK1, RAD51, BRCA1/2, H2AX). Major theme 3 is proteostasis: proteasome complex and proteasome storage granule. Major theme 4 is immune/granule biology: immunoglobulin complex (IGHM, IGKC, CD79B, SYK) and specific granule lumen (CAMP, HPSE, LYZ, LCN2, ELANE, CXCL1, CHI3L1, PTX3).
+</p>
+<p>
+<strong>Crosstalk and interactions:</strong>
+</p>
+<p>
+The ECM-loss programme is potentially linked to the positive granule/immune programme through matrix-degrading effectors. HPSE, which is positively enriched in specific granule lumen, can degrade heparan sulfate proteoglycans such as HSPG2, a negatively enriched basement-membrane component; ELANE in the same granule-lumen term can degrade collagen, while collagen trimer and complex of collagen trimers are downregulated. The ECM terms also contain LTBP2/3/4 and IGFBP2/4/6/7, suggesting coordinated loss of matrix-associated growth-factor-binding proteins alongside structural collagens and laminins. The mitotic programme is internally coherent: AURKB and BIRC5 co-occur in spindle midzone and spindle microtubule, CDK1 and CCNB1 co-occur in outer kinetochore and condensed nuclear chromosome, and PLK1/AURKA/BUB1B/NDC80 map to spindle and kinetochore modules. Proteasome complex and proteasome storage granule are co-enriched with mitotic genes, consistent with proteasome-dependent control of mitotic regulators such as cyclins and checkpoint proteins. Immunoglobulin complex components SYK and CD79B and specific granule lumen effectors HPSE, ELANE and CXCL1 provide a third axis that may connect inflammatory/proteolytic remodelling to loss of basement-membrane integrity.
+</p>
+<p>
+<strong>Hypothesis:</strong>
+</p>
+<p>
+The data refine the original progression hypothesis: grade III breast tumours are characterized not by a uniform gain of ECM but by loss of differentiated ECM/basement-membrane/elastic-fiber and interstitial-matrix transcripts, together with increased mitotic/kinetochore/spindle, proteasome and immune/granule programmes. Loss of basement-membrane components such as LAMA2/3/4, LAMB1/2, COL4A5/6, NID1/2 and HSPG2, and loss of elastic-fiber/collagen genes such as ELN, FBLN5, LTBP3/4 and multiple COL genes, would reduce epithelial-stromal integrity and differentiated tissue architecture. Concomitant positive enrichment of HPSE, ELANE and CXCL1 in specific granule lumen suggests that matrix degradation and inflammatory remodelling accompany this structural loss, while PLK1, AURKA, AURKB, CDK1, BIRC5, NDC80 and BUB1B drive increased mitotic activity. Therefore, high-grade progression may reflect a coupled state of ECM dedifferentiation plus proteolytic/inflammatory remodelling and proliferative expansion.
+</p>
+<p>
+<strong>Narrative draft:</strong>
+</p>
+<p>
+In this human breast-cancer transcriptome cohort, grade III tumours compared with grade I tumours showed coordinated downregulation of genes defining elastic fiber, solid and non-collagenous basement-membrane compartments, gel-phase interstitial matrix and collagen trimers, including ELN, FBLN5, LTBP3/4, COL4A5/6, LAMA2/3/4, LAMB1/2, NID1/2, HSPG2, DCN, LUM, OGN and VCAN. Conversely, grade III tumours were enriched for spindle midzone, spindle microtubule, outer kinetochore, kinesin complex and condensed nuclear chromosome genes such as PLK1, AURKA, AURKB, CDK1, CCNB1, BIRC5, NDC80, BUB1B and multiple kinesins, as well as proteasome complex, immunoglobulin complex and specific granule lumen components. These findings support a model in which loss of differentiated ECM/basement-membrane architecture is accompanied by increased mitotic machinery and by granule/immune effectors such as HPSE, ELANE and CXCL1 that may promote matrix degradation and inflammatory remodelling. The data therefore connect epithelial/ECM dedifferentiation to proliferative and proteolytic programmes in high-grade breast cancer.
+</p>
+<p>
+<strong>Network evidence:</strong>
+</p>
+<p>
+The refined network is restricted to modules directly supported by co-enrichment. The mitotic module combines spindle midzone/spindle microtubule components AURKA, PLK1, AURKB and BIRC5, outer-kinetochore/condensed-chromosome components CDK1, CCNB1, BUB1B, ZWINT, NDC80 and SPC25, and checkpoint/DNA-damage components CHEK1, BRCA1, RAD51 and H2AX. The ECM module combines collagen trimer/complex of collagen trimers components COL1A1, COL1A2, COL4A5 and COL4A6 with solid-phase basement-membrane laminin/nidogen components LAMA2, LAMB1 and NID1, elastic-fiber components FBLN5, ELN, LTBP4 and FBN1, and interstitial-matrix proteoglycans DCN and LUM. The immune/granule module connects immunoglobulin complex components SYK, CD79B and IGHM with specific granule lumen effectors HPSE and ELANE, and the proteasome module includes PSMA7, PSMB5, VCP and PSMD1 from proteasome complex. These edges highlight mitotic kinase/kinetochore, ECM basement-membrane/elastic-fiber, immune/granule-protease and proteasome hubs as the core network structure.
+</p>
+<details>
+<summary>
+Raw object print
+</summary>
+<pre><code>## Interpretation Result
+
+### Cluster: Default
+
+### 1. Overview
+The enrichment results separate high-grade breast tumours into two major contrasting programmes. Negative enrichment in grade III versus grade I is dominated by extracellular-matrix and basement-membrane differentiation terms, including elastic fiber, solid phase of basement membrane, non-collagenous component of basement membrane, gel phase of interstitial matrix, collagen trimer and complex of collagen trimers, with core genes such as ELN, FBLN5, LTBP3/4, COL4A5/6, LAMA2/3/4, LAMB1/2, NID1/2, HSPG2, DCN, LUM, OGN and VCAN. Positive enrichment in grade III is dominated by mitotic and proliferative machinery, including spindle midzone, spindle microtubule, outer kinetochore, kinesin complex and condensed nuclear chromosome, with PLK1, AURKA, AURKB, CDK1, CCNB1, BIRC5, NDC80, BUB1B and kinesins, as well as proteasome complex, immunoglobulin complex and specific granule lumen. Thus, grade progression is associated with loss of differentiated ECM/basement-membrane/elastic-fiber architecture and gain of mitotic, proteostatic and immune/granule programmes. 
+
+### 2. Regulatory Drivers
+No transcription-factor or upstream-regulator enrichment term is present in the supplied results, so the strongest supported regulatory drivers are pathway-embedded master kinases and checkpoint proteins rather than named TFs. These include PLK1, AURKA, AURKB, CDK1, CHEK1 and NEK2, together with BIRC5, CCNB1, NDC80, BUB1B and ZWINT, all co-enriched in spindle midzone, spindle microtubule, outer kinetochore and condensed nuclear chromosome. Their coordinated positive enrichment supports increased mitotic kinase/checkpoint activity in grade III. On the ECM side, downregulated elastic-fiber and basement-membrane components include LOXL2, LOXL1, LTBP2/3/4, FBLN5/1/2, EFEMP1/2, DCN, LUM, OGN and ASPN, consistent with loss of matrix-assembly and matrix-crosslinking regulators. Immune/granule regulators include SYK and CD79B within the immunoglobulin complex and HPSE, ELANE and CXCL1 within specific granule lumen. 
+
+### 3. Key Mechanisms
+Major theme 1 is loss of differentiated ECM and basement-membrane architecture in higher-grade tumours: elastic fiber (LOXL2, ELN, FBLN5, LTBP3/4, COL6A1/A3, MFAP3/4/5), solid phase of basement membrane (COL4A6, LAMA2/3/4, LAMB1/2, NID1/2, HSPG2, PXDN, SPARC, POSTN), non-collagenous component of basement membrane, gel phase of interstitial matrix (LUM, PRELP, VCAN, BGN, ECM2, FMOD, DCN, OMD, CHAD, ASPN, OGN), collagen trimer and complex of collagen trimers (COL1A1/2, COL3A1, COL5A1/2/3, COL6A1/2/3, COL8A1/2, COL14A1, COL16A1 and others). Major theme 2 is increased mitotic/proliferative machinery: spindle midzone (CDCA8, KIF18A/B, BIRC5, AURKB, PRC1, AURKA, PLK1, RACGAP1), spindle microtubule (CENPE, SKA1, CDK1, KIF11, AURKA/B, PLK1), outer kinetochore (NDC80, SKA1, CCNB1, PLK1, BUB1B, ZWINT, SPC25, BUB1, CENPF, DSN1), kinesin complex and condensed nuclear chromosome (NCAPH, NEK2, NCAPG, CHEK1, PLK1, RAD51, BRCA1/2, H2AX). Major theme 3 is proteostasis: proteasome complex and proteasome storage granule. Major theme 4 is immune/granule biology: immunoglobulin complex (IGHM, IGKC, CD79B, SYK) and specific granule lumen (CAMP, HPSE, LYZ, LCN2, ELANE, CXCL1, CHI3L1, PTX3). 
+
+### 4. Crosstalk &amp; Interactions
+The ECM-loss programme is potentially linked to the positive granule/immune programme through matrix-degrading effectors. HPSE, which is positively enriched in specific granule lumen, can degrade heparan sulfate proteoglycans such as HSPG2, a negatively enriched basement-membrane component; ELANE in the same granule-lumen term can degrade collagen, while collagen trimer and complex of collagen trimers are downregulated. The ECM terms also contain LTBP2/3/4 and IGFBP2/4/6/7, suggesting coordinated loss of matrix-associated growth-factor-binding proteins alongside structural collagens and laminins. The mitotic programme is internally coherent: AURKB and BIRC5 co-occur in spindle midzone and spindle microtubule, CDK1 and CCNB1 co-occur in outer kinetochore and condensed nuclear chromosome, and PLK1/AURKA/BUB1B/NDC80 map to spindle and kinetochore modules. Proteasome complex and proteasome storage granule are co-enriched with mitotic genes, consistent with proteasome-dependent control of mitotic regulators such as cyclins and checkpoint proteins. Immunoglobulin complex components SYK and CD79B and specific granule lumen effectors HPSE, ELANE and CXCL1 provide a third axis that may connect inflammatory/proteolytic remodelling to loss of basement-membrane integrity. 
+
+### 5. Hypothesis
+The data refine the original progression hypothesis: grade III breast tumours are characterized not by a uniform gain of ECM but by loss of differentiated ECM/basement-membrane/elastic-fiber and interstitial-matrix transcripts, together with increased mitotic/kinetochore/spindle, proteasome and immune/granule programmes. Loss of basement-membrane components such as LAMA2/3/4, LAMB1/2, COL4A5/6, NID1/2 and HSPG2, and loss of elastic-fiber/collagen genes such as ELN, FBLN5, LTBP3/4 and multiple COL genes, would reduce epithelial-stromal integrity and differentiated tissue architecture. Concomitant positive enrichment of HPSE, ELANE and CXCL1 in specific granule lumen suggests that matrix degradation and inflammatory remodelling accompany this structural loss, while PLK1, AURKA, AURKB, CDK1, BIRC5, NDC80 and BUB1B drive increased mitotic activity. Therefore, high-grade progression may reflect a coupled state of ECM dedifferentiation plus proteolytic/inflammatory remodelling and proliferative expansion. 
+
+### 6. Narrative Draft
+In this human breast-cancer transcriptome cohort, grade III tumours compared with grade I tumours showed coordinated downregulation of genes defining elastic fiber, solid and non-collagenous basement-membrane compartments, gel-phase interstitial matrix and collagen trimers, including ELN, FBLN5, LTBP3/4, COL4A5/6, LAMA2/3/4, LAMB1/2, NID1/2, HSPG2, DCN, LUM, OGN and VCAN. Conversely, grade III tumours were enriched for spindle midzone, spindle microtubule, outer kinetochore, kinesin complex and condensed nuclear chromosome genes such as PLK1, AURKA, AURKB, CDK1, CCNB1, BIRC5, NDC80, BUB1B and multiple kinesins, as well as proteasome complex, immunoglobulin complex and specific granule lumen components. These findings support a model in which loss of differentiated ECM/basement-membrane architecture is accompanied by increased mitotic machinery and by granule/immune effectors such as HPSE, ELANE and CXCL1 that may promote matrix degradation and inflammatory remodelling. The data therefore connect epithelial/ECM dedifferentiation to proliferative and proteolytic programmes in high-grade breast cancer. 
+
+### 7. Refined Regulatory Network
+Key Interactions:
+  AURKA -- PLK1 (activation) - Both are co-enriched in spindle midzone and spindle microtubule, supporting a mitotic kinase module.
+  AURKB -- BIRC5 (binding) - Both are co-enriched in spindle midzone and spindle microtubule, consistent with the chromosomal passenger complex.
+  CDK1 -- CCNB1 (binding/activation) - Both are co-enriched in outer kinetochore and condensed nuclear chromosome, consistent with the CDK1-cyclin B1 mitotic complex.
+  PLK1 -- BUB1B (activation) - Both are co-enriched in outer kinetochore and condensed nuclear chromosome, linking PLK1 to spindle-checkpoint regulation.
+  BUB1B -- ZWINT (binding) - Both are co-enriched in outer kinetochore, consistent with kinetochore recruitment of BUBR1 by ZWINT.
+  NDC80 -- SPC25 (binding) - Both are co-enriched in outer kinetochore, consistent with the NDC80 kinetochore complex.
+  PLK1 -- PRC1 (activation) - Both are co-enriched in spindle midzone and spindle microtubule, linking PLK1 to midzone organization.
+  CDK1 -- CHEK1 (inhibition) - Both are co-enriched in condensed nuclear chromosome, consistent with checkpoint kinase control of CDK1.
+  BRCA1 -- RAD51 (activation) - Both are co-enriched in condensed nuclear chromosome, consistent with homologous-recombination regulation.
+  BRCA1 -- H2AX (recruitment) - Both are co-enriched in condensed nuclear chromosome, consistent with DNA-damage response recruitment.
+  COL1A1 -- COL1A2 (binding) - Both are co-enriched in collagen trimer and complex of collagen trimers, consistent with type I collagen heterotrimer formation.
+  COL4A5 -- COL4A6 (binding) - Both are co-enriched in solid phase of basement membrane, consistent with collagen IV network assembly.
+  LAMA2 -- LAMB1 (binding) - Both are co-enriched in solid phase of basement membrane, consistent with laminin heterotrimer assembly.
+  LAMB1 -- NID1 (binding) - Both are co-enriched in solid phase of basement membrane, consistent with nidogen-laminin basement-membrane bridging.
+  FBLN5 -- ELN (binding) - Both are co-enriched in elastic fiber, consistent with fibulin-5 association with elastin.
+  LTBP4 -- FBN1 (binding) - Both are co-enriched in elastic fiber and basement-membrane terms, consistent with microfibril-associated matrix assembly.
+  COL1A1 -- DCN (binding) - Both are co-enriched in collagen trimer and gel phase of interstitial matrix, consistent with decorin binding to collagen.
+  LUM -- COL1A2 (binding) - Both are co-enriched in collagen trimer and gel phase of interstitial matrix, consistent with lumican-collagen interaction.
+  HPSE -- HSPG2 (cleavage/degradation) - HPSE is positively enriched in specific granule lumen while HSPG2 is negatively enriched in solid phase of basement membrane, linking heparanase to basement-membrane heparan sulfate proteoglycan loss.
+  COL1A1 -- ELANE (cleavage/degradation) - ELANE is positively enriched in specific granule lumen while collagen trimer genes including COL1A1 are negatively enriched, linking granule protease activity to collagen loss.
+  SYK -- CD79B (activation/binding) - Both are co-enriched in immunoglobulin complex, consistent with B-cell receptor signalling.
+  IGHM -- CD79B (binding) - Both are co-enriched in immunoglobulin complex, consistent with surface immunoglobulin-BCR association.
+  PSMA7 -- PSMB5 (binding) - Both are co-enriched in proteasome complex, consistent with proteasome subunit assembly.
+  VCP -- PSMD1 (binding) - Both are co-enriched in proteasome complex, consistent with proteasome-associated regulatory interactions.
+
+**Network Evidence:**
+The refined network is restricted to modules directly supported by co-enrichment. The mitotic module combines spindle midzone/spindle microtubule components AURKA, PLK1, AURKB and BIRC5, outer-kinetochore/condensed-chromosome components CDK1, CCNB1, BUB1B, ZWINT, NDC80 and SPC25, and checkpoint/DNA-damage components CHEK1, BRCA1, RAD51 and H2AX. The ECM module combines collagen trimer/complex of collagen trimers components COL1A1, COL1A2, COL4A5 and COL4A6 with solid-phase basement-membrane laminin/nidogen components LAMA2, LAMB1 and NID1, elastic-fiber components FBLN5, ELN, LTBP4 and FBN1, and interstitial-matrix proteoglycans DCN and LUM. The immune/granule module connects immunoglobulin complex components SYK, CD79B and IGHM with specific granule lumen effectors HPSE and ELANE, and the proteasome module includes PSMA7, PSMB5, VCP and PSMD1 from proteasome complex. These edges highlight mitotic kinase/kinetochore, ECM basement-membrane/elastic-fiber, immune/granule-protease and proteasome hubs as the core network structure. 
+</code></pre>
+</details>
+</div>
+</details>
+<p>The printed report follows the schema described at the top of this chapter. Read it in this order:</p>
+<ol type="1">
+<li><strong>1. Overview</strong> – the model’s one-paragraph summary. If it is vague, the <code>context</code> was probably too vague.</li>
+<li><strong>2. Regulatory Drivers</strong> and <strong>3. Key Mechanisms</strong> – the “who” and the “how”. Check every named gene against your input table.</li>
+<li><strong>5. Hypothesis</strong> – the “so what”. This is the part worth arguing with.</li>
+<li><strong>6. Narrative Draft</strong> – a paragraph written for a Results or Discussion section. It is a draft: edit it, do not paste it.</li>
+<li><strong>7. Refined Regulatory Network</strong> – populated only when the model can support edges; <code>plot(report)</code> draws the same network with <code>ggtangle</code> when it is available.</li>
+</ol>
+</section>
+<section id="next-steps" class="level2" data-number="37.9">
+<h2 data-number="37.9" class="anchored" data-anchor-id="next-steps"><span class="header-section-number">37.9</span> Next steps</h2>
+<ul>
+<li>For the preceding evidence objects, see <a href="./03-evidence-integration.html">evidence integration</a>.</li>
+<li>For a reproducible hand-off, record the analysis in the <a href="./appendix.html">reference appendix</a>.</li>
+<li>Keep optional AI assistance after statistical checking and external evidence review.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/yulab-smu\.top\/biomedical-knowledge-mining-book\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./interpretation-reading.html" class="pagination-link" aria-label="How to read an enrichment result">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">How to read an enrichment result</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./reproducible-report.html" class="pagination-link" aria-label="From analysis to a reproducible report">
+        <span class="nav-page-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">From analysis to a reproducible report</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Biomedical Knowledge Mining Toolkit was written by Guangchuang Yu.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/YuLab-SMU/biomedical-knowledge-mining-book/edit/master/interpretation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/YuLab-SMU/biomedical-knowledge-mining-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>This book was built with <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
