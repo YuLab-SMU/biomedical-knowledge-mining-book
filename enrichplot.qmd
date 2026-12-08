@@ -38,6 +38,9 @@ The old monolithic chapter is retained as a compatibility shell. The following a
 <a id="sec-import-custom"></a>
 **`#sec-import-custom`** → [Arbitrary result tables](enrichplot-import.qmd#sec-import-custom)
 
+<a id="ridgeline-plot-for-expression-distribution-of-gsea-result"></a>
+**`#ridgeline-plot-for-expression-distribution-of-gsea-result`** → [Ridgeline plot for expression distribution of GSEA result](enrichplot-gsea.qmd#ridgeline-plot-for-expression-distribution-of-gsea-result)
+
 ### Historical figure fragments
 
 Old links to figures landed on this page. The aliases below keep those URLs meaningful while directing readers to the corresponding new chapter. Figure labels remain unchanged in the destination files.

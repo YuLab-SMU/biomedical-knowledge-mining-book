@@ -37,6 +37,18 @@ edo2 <- gseDO(geneList)
 The `ridgeplot` will visualize expression distributions of core enriched genes
 for GSEA enriched categories. It helps users to interpret up/down-regulated pathways.
 
+**How to read a ridge.** Each ridge summarises the values in the ranked
+`geneList` for one category — the ranking metric you supplied (often
+`log2FC`), not raw expression counts. The axis carries no unit of its own, so
+a ridge shifted to the right means the selected genes tend toward larger
+values of *your* ranking, not that the pathway is "up-regulated" in an
+absolute sense; check how the ranking was built before comparing positions or
+quoting numbers from the plot.
+
+The genes behind a ridge can be the leading-edge ones or the whole annotated
+set. Which choice was used changes what the distribution represents, so keep
+it with the figure; `ridgeplot()` documents the parameter and its trade-offs.
+
 The `stat` parameter controls the geometry used to summarize the distributions. By default, `ridgeplot()` uses `stat = "density_ridges"`, and users can also set `stat = "binline"` to display binned profiles instead.
 
 

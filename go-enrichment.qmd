@@ -319,6 +319,14 @@ To reduce redundancy, `clusterProfiler` provides a `simplify` method. It uses se
 
 The `simplify` method applies `select_fun` (which can be a user-defined function) to the feature specified by `by` (e.g., p.adjust) to select one representative term from redundant terms (which have similarity higher than `cutoff`). This results in a cleaner and more interpretable visualization.
 
+What counts as "redundant" depends on the knowledge source. For GO terms it
+can be judged from the ontology structure; for KEGG, Reactome or other
+collections without a GO ontology it has to be judged from overlap between
+the gene sets. Both are legitimate, but they answer different questions, so
+record the choice with the reduced result. The mathematics of the graph-based
+GO measure is in [the Wang method](semantic-similarity.qmd#wang-method); the
+exact set of measures and their arguments are in `simplify()`.
+
 A complementary strategy is Bayesian term selection, which uses term-gene coverage to rank terms by posterior explanatory support instead of semantic similarity alone (see @sec-bayes-enrich).
 
 In @fig-simplify-emapplot(A), we can found that there are many redundant terms form a highly condense network. After removing redundant terms using the `simplify()` method, the result is more clear to view the whole story.
