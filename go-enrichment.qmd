@@ -287,7 +287,7 @@ This approach allows you to use the standard `enrichGO` workflow with organisms 
 
 ## Visualization of GO enrichment results
 
-The `clusterProfiler` package provides several visualization methods to help interpret enrichment results, including `barplot`, `dotplot`, `cnetplot`, `emapplot`, `goplot` and `plotGOgraph`.
+The `clusterProfiler` package provides several visualization methods to help interpret enrichment results, including `barplot`, `dotplot`, `cnetplot`, `emapplot` and `goplot`.
 
 Please refer to the @sec-enrichplot chapter for details.
 

@@ -194,7 +194,7 @@ hplot(
 
 ## GO Graph
 
-The `goplot()` function can accept the output of `enrichGO` and visualize the enriched GO induced graph. See @fig-goplot for an example.
+The `goplot()` function accepts the output of `enrichGO` and visualizes the enriched GO induced graph, showing the topology of significant GO terms. See @fig-goplot for an example.
 
 ```{r}
 library(clusterProfiler)
@@ -215,12 +215,7 @@ ego <- enrichGO(de, OrgDb = org.Hs.eg.db, ont = "BP", readable = TRUE)
 goplot(ego)
 ```
 
-The `plotGOgraph()` function is another option to visualize the GO topology.
-
-```{r}
-#| eval: false
-plotGOgraph(ego)
-```
+The older `plotGOgraph()` is deprecated and now delegates to `goplot()`; use `goplot()` in new code.
 
 ## Next steps
 
