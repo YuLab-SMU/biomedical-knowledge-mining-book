@@ -506,6 +506,43 @@ The `node_label` parameter controls how the labels were displayed. The enriched 
 
 The `node_label_size` parameter allows users to adjust the font size of node labels in the enrichment map. This is particularly useful when dealing with many overlapping terms or when labels need to be more readable. For example, `node_label_size = 3` will increase the label size compared to the default.
 
+### Customizing the label font {#emapplot-label-font}
+
+`node_label_size` changes the size only. There is no top-level argument for the
+font face or family: both network views draw their labels as ordinary ggplot
+layers. For `cnetplot()`, add a `geom_cnet_label()` layer with `fontface` or
+`family`, as shown in [the cnetplot section above](#cnetplot).
+`emapplot()` has no dedicated label layer, but its node labels are drawn with
+`geom_text_repel()`. Turn the built-in labels off with `node_label = "none"`
+and draw them again with your own `geom_text_repel()` layer; `p$data` holds the
+same `x`, `y` and `label` columns the plot uses, so the new labels land in the
+same positions.
+
+```{r}
+#| label: fig-emap-label-font
+#| fig-width: 12
+#| fig-height: 6
+#| fig-scap: |
+#|   Two enrichment maps sharing one layout, with term labels in a plain face
+#|   and in italics.
+#| fig-cap: |
+#|   **Customizing the label font in `emapplot()`.** The same layout with plain
+#|   (A) and italic (B) term labels drawn via `geom_text_repel()`.
+base <- emapplot(edo, showCategory = 8, node_label = "none")
+add_labels <- function(face) {
+  base + ggrepel::geom_text_repel(
+    data = base$data,
+    aes(x = .data$x, y = .data$y, label = .data$label),
+    fontface = face, size = 3.5, bg.color = "white", bg.r = .1
+  )
+}
+plot_list(add_labels("plain"), add_labels("italic"),
+          ncol = 2, tag_levels = "A")
+```
+
+Because the layer is a standard `geom_text_repel()`, `family = "Times New Roman"`
+and `color` work in the same way.
+
 If `node_label="group"`, the `emapplot` function will cluster the enriched terms into different groups and only group names (determined by wordcloud) will be displayed. If `node_label="all"`, then the enriched terms and group names will be displayed simultaneously. A fourth combination, `node_label="category_grouped"`, draws the group outline but keeps labeling individual categories instead of the group names — useful when the groups themselves are informative but a wordcloud-derived group name would be less precise than the term descriptions. The full set of combinations is:
 
 | `node_label` | group outline | group labels | category labels |
