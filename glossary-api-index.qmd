@@ -42,6 +42,7 @@ Use this page when the question is “what does this term mean?”, “which fun
 | Organize terms | `pairwise_termsim()`, `simplify()`, `bayes_enrich()` | Reduced or selected term sets with traceable criteria. |
 | Inspect result objects | `as.data.frame()`, `geneInCategory()`, `setReadable()` | Exportable tables or readable display copies; retain the original object. |
 | Visualize results | `dotplot()`, `barplot()`, `cnetplot()`, `emapplot()`, `treeplot()`, `gseaplot2()`, `hplot()` | Summary, network, semantic, or GSEA figures. |
+| Export a network with its layout | `get_graph()`, `write_network()`, `drag_network()` | An igraph object or GraphML/DOT file carrying the drawn coordinates; see [network export](enrichplot-networks.qmd#sec-network-export). |
 | Test a named candidate driver | `pathway_evidence()`, `mechanism_report()` | A pathway table with evidence state, availability, attempted/computable counts and a falsifiable statement; keep the retained `perturbation_tests` ledger. |
 | Interpret evidence | `interpret()`, `interpret_agent()`, `interpret_hierarchical()` | Structured draft reports; validate claims against the input evidence. |
 | Preserve the record | `saveRDS()`, `sessionInfo()`, `BiocManager::version()` | Reproducible objects, software context, and provenance. |

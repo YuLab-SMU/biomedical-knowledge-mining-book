@@ -116,7 +116,7 @@ p4 <- cnetplot(edox, node_label="none",
 plot_list(p1, p2, p3, p4, ncol=2, tag_levels = 'A')
 ```
 
-The `cnetplot` function can be used as a general method to visualize data relationships in a network diagram. Please refer to the vignette of `r CRANpkg("ggtangle")`. 
+The `cnetplot` function can be used as a general method to visualize data relationships in a network diagram. Please refer to the vignette of `r CRANpkg("ggtangle")`. To take the network out of the plot object, see [Exporting a network with its layout](enrichplot-networks.qmd#sec-network-export).
 
 
 ### Customizing gene colors in cnetplot
@@ -541,6 +541,60 @@ plot_list(p5, p6, p7,
 
 Panel A keeps every category label while only outlining the groups; panel B replaces the category labels with group names; panel C shows both. If the `ggforce` package is installed, the outlines in this figure are drawn as `ggforce`'s concave hulls; otherwise they fall back to `ggplot2::stat_ellipse()`, as described above.
 
+
+
+## Exporting a network with its layout {#sec-network-export}
+
+`get_graph()` returns the igraph object that a `cnetplot()` or `emapplot()`
+plot is drawing. The final layout is stored as the `x` and `y` vertex
+attributes, and node and edge attributes are carried over, so the result can
+be passed to any igraph tool. `write_network()` writes the same graph to
+GraphML or DOT:
+
+```{r}
+#| label: network-export
+p <- cnetplot(edo, showCategory = 5, node_label = "category")
+g <- ggtangle::get_graph(p)
+c(nodes = igraph::vcount(g), edges = igraph::ecount(g))
+head(igraph::vertex_attr_names(g))
+
+file <- tempfile(fileext = ".graphml")
+ggtangle::write_network(p, file)
+back <- igraph::read_graph(file, format = "graphml")
+c(nodes = igraph::vcount(back), edges = igraph::ecount(back))
+unlink(file)
+```
+
+GraphML opens directly in Cytoscape or Gephi. The coordinates travel with the
+nodes, so the exported network keeps the layout that was drawn. `emapplot()`
+returns the same kind of plot object, so the same two functions apply:
+
+```{r}
+#| eval: false
+pe <- emapplot(pairwise_termsim(edo))
+ggtangle::write_network(pe, "emap.graphml")
+```
+
+`drag_network(p)` adjusts the layout interactively in a desktop R session. It
+returns the updated plot, so assign the result before exporting:
+
+```{r}
+#| eval: false
+p <- drag_network(p)
+ggtangle::write_network(p, "cnetplot-adjusted.graphml")
+```
+
+GML and Pajek are not supported by `write_network()`: GML fails on some igraph
+builds and Pajek drops node names. For those formats, call
+`igraph::write_graph(get_graph(p), ...)` directly.
+
+At the time of writing, these helpers are in the development version of
+`ggtangle`:
+
+```{r}
+#| eval: false
+pak::pkg_install("github::YuLab-SMU/ggtangle")
+```
 
 
 ## UpSet Plot
