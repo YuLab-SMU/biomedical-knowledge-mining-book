@@ -288,7 +288,7 @@ gseaplot(
 
 ### Arbitrary result tables {#sec-import-custom}
 
-Tools that do not have a dedicated importer (*e.g.* DAVID, or in-house scripts) can be converted with the generic constructors. `as_enrichResult()` requires a data.frame with `ID`, `pvalue` and at least one of `geneID`, `Count` or `GeneRatio`; the remaining canonical columns are derived when the query genes (`gene`), the universe (`universe`) and optionally the gene sets (`geneSets`) are supplied. Column aliases (*e.g.* `PValue`, `term_id`, `padj`, `FDR`) are recognized automatically:
+Tools that do not have a dedicated importer (*e.g.* DAVID, EnrichmentBrowser, or in-house scripts) can be converted with the generic constructors. `as_enrichResult()` requires a data.frame with `ID`, `pvalue` and at least one of `geneID`, `Count` or `GeneRatio`; the remaining canonical columns are derived when the query genes (`gene`), the universe (`universe`) and optionally the gene sets (`geneSets`) are supplied. Column aliases (*e.g.* `PValue`, `term_id`, `padj`, `FDR`) are recognized automatically:
 
 | column | required | content |
 |--------|----------|---------|
