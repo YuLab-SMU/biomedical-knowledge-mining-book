@@ -50,17 +50,23 @@ filter(x, p.adjust < .05)
 ```
 
 `p.adjust` is the multiple-testing-adjusted p-value returned by
-`stats::p.adjust()`. A `qvalue` column is a separate Storey estimate returned by
-`qvalue::qvalue()`; `p.adjust(method = "fdr")` is not equivalent to it. Failed
-q-value estimation leaves `NA` rather than silently copying `p.adjust`, so
-filtering on `qvalue` needs an explicit policy for missing values.
+`stats::p.adjust()`. A `qvalue` column is a separate Storey estimate; current
+`enrichit` uses a fixed `lambda = 0.05`, so `p.adjust(method = "fdr")` is not
+equivalent to it. Failed q-value estimation leaves `NA` rather than silently
+copying `p.adjust`.
 
 Cutoffs are applied at different stages for ORA and GSEA. ORA results keep every
 tested term in `@result`; the `pvalueCutoff` and `qvalueCutoff` filters are
-applied when the object is converted to a data frame. One `NA` q-value disables
-the ORA `qvalueCutoff` for the whole result. GSEA functions have no
-`qvalueCutoff`: `pvalueCutoff` filters both `pvalue` and `p.adjust` when the
-result object is constructed, so the rows of `@result` are already filtered.
+applied row by row when the object is displayed or converted to a data frame.
+A term whose `qvalue` is `NA` bypasses only its own `qvalueCutoff`; it still obeys
+the `pvalue`/`p.adjust` cutoffs, and a message reports the bypassed rows. Use
+`as.data.frame()` to inspect the filtered table — exporting `@result` directly
+keeps unfiltered rows. If a cutoff removes every term, both ORA and GSEA return a
+0-row result object with the full column schema; only input that cannot be
+analysed (no gene maps, no eligible gene set, engine failure) returns `NULL`.
+GSEA functions have no `qvalueCutoff`: `pvalueCutoff` filters both `pvalue` and
+`p.adjust` when the result object is constructed, so the rows of `@result` are
+already filtered.
 GSEA result rows are ordered by `p.adjust`, with `|NES|` breaking ties; the
 `rank` column records the position of the maximum running score when `ES >= 0`
 and of the minimum when `ES < 0`.

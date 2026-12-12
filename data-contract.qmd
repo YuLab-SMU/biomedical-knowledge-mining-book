@@ -81,7 +81,7 @@ stopifnot(is.character(universe))
 stopifnot(all(selected %in% universe))
 ```
 
-Pass the universe as character IDs. A numeric vector such as `as.numeric(universe)` is not the same contract: enrichment functions match identifiers as strings, so coercing IDs to numbers can discard the background and silently change the test. Also remove duplicated IDs before analysis.
+Pass the universe as character IDs. Numeric or integer IDs are not the same contract: identifiers are matched as strings. Current `enrichit` coerces atomic numeric vectors to character with a message instead of discarding them, but relying on that coercion hides namespace mistakes, so convert explicitly and record the key type. Also remove duplicated IDs before analysis.
 
 The universe affects the expected overlap and therefore the p-value. Record how it was constructed, the identifier type, and any filtering rule alongside the result.
 

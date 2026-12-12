@@ -153,7 +153,10 @@ GO / KEGG / WikiPathways / CellMarker / 自定义注释
 ## 6. 代码和结果对象的正确性
 
 - ORA 使用 thresholded gene vector；GSEA 使用带名称的完整 numeric ranking；二者不要互相替换。
-- `universe` 必须是字符型，并代表真正有机会进入 selected list 的背景群体。
+- `universe` 应是字符型，并代表真正有机会进入 selected list 的背景群体；numeric/integer 向量会被引擎转换并给出 message，但章节示例必须显式 `as.character()`，不要依赖隐式转换。
+- cutoff 是惰性应用的：`@result` 是未过滤的原始表，过滤发生在 show/`as.data.frame()`；不要把 `@result` 直接导出为"结果表"。qvalue 为 NA 的行只跳过自己的 `qvalueCutoff`，`pvalue`/`p.adjust` 过滤仍生效。
+- cutoff 筛空返回 0 行 S4 对象（保留完整列 schema），不是 `NULL`；只有无法分析（无基因映射、无合格集合、引擎失败）才返回 `NULL`。
+- qvalue 用固定 λ=0.05 估计；`p.adjust`（BH）与 Storey qvalue 是两套 FDR，BH 通常更保守。GSEA 中覆盖整条 ranking 的集合会被排除，命中权重全为 0 的集合返回 ES=0/空 leading edge，不要把 NaN 当结果解释。
 - 自定义注释使用明确的 `TERM2GENE` / `TERM2NAME`，并记录 ID namespace。
 - 尽量保留 `enrichResult`、`gseaResult`、`compareClusterResult`，不要只保存打印出来的 data frame。
 - `setReadable()` 主要改变展示，不应被误解为改变了统计检验。
