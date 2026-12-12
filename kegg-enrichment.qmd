@@ -392,7 +392,7 @@ In a real analysis, users can pass a KEGG organism code such as `"hsa"` directly
 
 KEGG pathways are organized into a hierarchical structure with top-level categories such as "Metabolism", "Genetic Information Processing", "Environmental Information Processing", "Cellular Processes", "Organismal Systems", "Human Diseases", and "Drug Development". This classification helps users interpret enrichment results by providing higher-level biological context. For instance, users might be interested specifically in signaling pathways ("Environmental Information Processing") or metabolic pathways ("Metabolism") while excluding disease-related pathways.
 
-The `r Biocpkg("clusterProfiler")` package integrates this classification information into the results of `enrichKEGG()` and its module/topology variants: their `data.frame` carries `category` and `subcategory` columns, which can be used to filter or group the results. `gseKEGG()` currently does not add these two columns.
+The `r Biocpkg("clusterProfiler")` package integrates this classification information into the results of `enrichKEGG()` and its module/topology variants: their `data.frame` carries `category` and `subcategory` columns, which can be used to filter or group the results. `gseKEGG()` adds the same two leading columns. The classification comes from a cached copy of the KEGG PATHWAY hierarchy, so newly added pathways appear with `NA` until the cache is refreshed, and KEGG modules carry no category data. No other collection in this ecosystem publishes an equivalent two-level classification: Reactome and MSigDB have none, and the GO BP/MF/CC split is a three-way partition rather than a hierarchy.
 
 ### Data Update Strategy
 
