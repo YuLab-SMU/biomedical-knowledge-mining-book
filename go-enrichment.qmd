@@ -126,6 +126,8 @@ For `enrichGO()`, non-`ENTREZID` inputs use an Entrez-backed representation as a
 
 The result is mapped back to the original input ID type, and the result object's `@keytype` records that source type. This keeps the user-facing result aligned with the input namespace while retaining the memory protection needed for one-to-many identifiers such as `ACCNUM`.
 
+GO annotations can be restricted by evidence code before testing with the `evidence` argument. Filtering annotations shrinks the gene sets and also changes the background, so the filtered result is not a subset of the unfiltered run: terms absent from one can be significant in the other. This is useful when a gene set was derived from co-expression and an independent annotation source is needed to avoid circular reasoning. Filtered runs are deliberately not served from the annotation cache, which is keyed only by organism, ontology and key type.
+
 For example, if we use ENSEMBL IDs as input:
 
 ```{r}
