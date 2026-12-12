@@ -372,25 +372,16 @@ treeplot(edox2, showCategory = 20,
          group_color = c("#999999", "#E69F00", "#56B4E9", "#009E73", "#F0E442"))
 ```
 
-**Wrapping the tip labels.** `label_format` controls the wrap length of the **clade** labels (the word-cloud summaries of each cluster), not the tip labels — passing it a number or a function will not change the terms along the tips:
+**Wrapping the tip labels.** `label_format` now wraps both the clade labels (the word-cloud summaries of each cluster) and the tip labels (the term descriptions). It applies a `default_labeller()` to the tree data before the label layer is built, so long terms stay inside their margin instead of running back over the tree:
 
 ```{r}
 #| eval: false
-## wraps the clade labels only
-treeplot(edox2, label_format = 15)
+treeplot(edox2, label_format = 15, fontsize_tiplab = 4)
 ```
 
-The tip labels are taken straight from the `Description` of the enrichment result, so to wrap them you have to shorten the descriptions *before* building the tree. `pairwise_termsim()` names the similarity matrix from `Description`, and `treeplot()` labels the tips from that matrix, so wrapping at this stage propagates all the way through:
+The default wrap width is 30; smaller values produce shorter lines. Older versions only wrapped clade labels, so pre-wrapping `Description` with `stringr::str_wrap()` was a workaround — it is no longer necessary. If clade and tip text still meet, increase `cladelab_offset` (distance past the tip-label anchors) or `hexpand` (horizontal room) rather than rewriting the term descriptions.
 
-```{r}
-#| eval: false
-edox_wrapped <- edox
-edox_wrapped@result$Description <- stringr::str_wrap(edox_wrapped@result$Description, width = 30)
-
-treeplot(pairwise_termsim(edox_wrapped), showCategory = 20)
-```
-
-`str_wrap()` inserts newlines at word boundaries, which the labels render as line breaks. Note that this rewrites the term descriptions of the object, so do it on a copy if you still need the original wording elsewhere.
+**Dense compareCluster panels.** `showCategory` is applied per cluster, so two clusters with `showCategory = 10` place about twenty tips in the panel. Keep it modest and combine it with `label_format` and the font-size arguments; for `cluster_panel = "heatMap"`, `heatmap_col_width` sets the width of each column and `colnames_angle` rotates long column names (`dotplot()` also has its own term-size and cluster-size annotations). The tip layer can also be composed with ordinary ggplot layers — for example, a hollow second `geom_tippoint(aes(fill = ...), shape = 21)` with `ggnewscale::new_scale_fill()` adds an outline driven by any column of `p$data`, without a dedicated parameter.
 
 
 ```{r}
