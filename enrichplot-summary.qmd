@@ -365,6 +365,49 @@ p2 <- dotplot(edo, showCategory=10) + scale_size(range=c(2, 20)) + ggtitle("Adju
 plot_list(p1, p2, ncol=2, tag_levels='A')
 ```
 
+### Selecting, ordering and colouring terms
+
+A dotplot is built in two steps, and confusing them is a common source of
+"the order does not match my data frame" reports. First `showCategory` **selects**
+terms — by default the most significant ones (smallest `p.adjust`); then
+`orderBy` **orders** the selected terms by the measure on the x-axis (`"x"` by
+default), with `decreasing = TRUE`. Sorting the result data frame before the
+call therefore changes nothing: the selection step picks the terms again. To
+control the set and the vertical order explicitly, pass term IDs or
+descriptions as a vector:
+
+```{r}
+#| label: fig-dotplot-order-palette
+#| fig-width: 12
+#| fig-height: 8
+#| fig-scap: |
+#|   Two dot plots of the same result. In both panels the terms are supplied as
+#|   a vector in a fixed order; the second panel also uses a custom sequential
+#|   palette for the adjusted-p-value fill scale.
+#| fig-cap: |
+#|   **Explicit term order and a custom palette.**
+#|   Default fill (A) and a yellow-to-red palette via
+#|   `scale_fill_gradientn()` (B).
+terms <- head(edo@result$ID, 8)
+a <- dotplot(edo, showCategory = terms, font.size = 10)
+b <- a + scale_fill_gradientn(colors = c("#FF0000", "#00A08A", "#F2AD00"))
+plot_list(a, b, ncol = 2, tag_levels = "A")
+```
+
+`x` chooses the measure shown on the horizontal axis, `size` chooses the dot
+size, and `color` chooses the fill (`"pvalue"`, `"p.adjust"` or `"qvalue"`).
+For [`compareCluster()` results](comparecluster-visualization.qmd#compare-dotplot)
+the same roles are played by `x`, `size`/`by` and `color`/`colorBy`; setting
+`x = "NES"` on a GSEA comparison puts NES on the horizontal axis, while `by`
+only changes dot size. `font.size` sets the axis text size and `label_format`
+wraps long descriptions — use those rather than a second `scale_y_discrete()`,
+which replaces the built-in scale without changing the font.
+
+Palette changes can be made for one plot with `scale_fill_gradientn()` as above,
+or for the whole session with `options(enrichplot.colours = ...)`. The latter
+is convenient when several enrichplot figures must share the same colour
+language.
+
 ## Manhattan plot
 
 The `manhattanplot()` function provides a landscape-style overview of enrichment results. It arranges enriched terms along the x-axis by ontology (or by category in `compareCluster()` results), uses `-log10()` transformed significance values on the y-axis, and maps term size to a variable such as `Count`. The most significant terms can be labeled automatically with `showCategory`, making it useful for summarizing a large number of enriched terms in a single plot.

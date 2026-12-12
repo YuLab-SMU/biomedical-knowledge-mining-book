@@ -265,6 +265,58 @@ correct (see the custom pie colours in
 
 Note: The `cnetplot()` function also works with [`compareCluster()` output](comparecluster-visualization.qmd#compare-cnetplot).
 
+### Attaching external node metadata by composing layers
+
+The dedicated arguments above cover the common cases. Less frequent needs — a
+gene node shape taken from an external annotation, or different colours for
+category and gene *labels* — are deliberately **not** turned into more
+arguments: adding one parameter per rare aesthetic would make the simple call
+harder to read and would freeze a narrow workflow into the API. Instead,
+`cnetplot()` returns an ordinary `ggplot` whose data frame is exposed as
+`p$data`, with a `.isCategory` flag separating term nodes from gene nodes. That
+is enough to build the uncommon plot by composing layers.
+
+The `%<+%` operator (from `ggfun` or `ggtree`) joins an external data frame onto
+that plot data by the node `name` (gene ID). `node_label = "none"` removes the
+built-in text layer, after which labels can be redrawn with any `ggplot2` or
+`ggrepel` layer. The two examples below show the pattern: keep `foldChange`
+colouring while mapping an external categorical variable to point shape (A),
+and give category and gene labels different colours without disturbing the
+fold-change colour scale (B).
+
+```{r}
+#| label: fig-cnet-compose-layers
+#| fig-width: 12
+#| fig-height: 8
+#| warning: false
+#| fig-scap: |
+#|   Composing custom cnetplot layers. Panel A maps an external gene attribute
+#|   to point shape while retaining the fold-change colour scale; panel B
+#|   colours category labels and gene labels differently.
+#| fig-cap: |
+#|   **Advanced cnetplot customization by composing layers.**
+#|   External node metadata is attached with `%<+%` and labels are redrawn
+#|   with a separate colour scale.
+library(ggfun)
+meta <- data.frame(name = names(geneList),
+                   group = rep(c("A", "B"), length.out = length(geneList)))
+a <- cnetplot(edo, foldChange = geneList, node_label = "none") %<+% meta +
+    geom_point(data = function(d) d[!d$.isCategory, ],
+               aes(shape = group, colour = foldChange), size = 4) +
+    scale_shape_manual(values = c(A = 16, B = 17))
+b <- cnetplot(edo, node_label = "none") +
+    ggnewscale::new_scale_color() +
+    ggrepel::geom_text_repel(aes(label = label, colour = .isCategory), size = 3) +
+    scale_color_manual(values = c("TRUE" = "black", "FALSE" = "grey30"),
+                       guide = "none")
+plot_list(a, b, ncol = 2, tag_levels = "A")
+```
+
+Keep the simple call (`cnetplot(ego, foldChange = fc)`) for routine figures;
+reach for layer composition only when the question actually needs a second
+aesthetic. The same technique works for any other per-node attribute, as long
+as the external data are keyed by the same IDs used in the enrichment result.
+
 ## Heatmap-like functional classification
 
 
@@ -288,7 +340,17 @@ p2 <- heatplot(edox, foldChange=geneList, showCategory=5)
 plot_list(p1, p2, ncol=1, tag_levels = 'A')
 ```
 
-The `showTop` parameter can be used to limit the number of genes displayed in the heatmap. This is particularly useful when dealing with large gene sets where only the top genes based on fold change or significance need to be visualized. For example, `showTop = 20` will display only the top 20 genes in the heatmap.
+The `showTop` parameter can be used to limit the number of genes displayed in the heatmap. This is particularly useful when dealing with large gene sets where only the top genes based on fold change or significance need to be visualized. For example, `showTop = 20` will display only the top 20 genes in the heatmap; it requires `foldChange` to be supplied.
+
+Both `foldChange` and `pvalue` are **gene-level** named numeric vectors, keyed by
+the same gene IDs used by the enrichment result. They are not columns of the
+result table: passing `result@pvalue` (the term-level adjusted p-values) will
+silently colour nothing. Use a vector such as
+`setNames(gene_pvalues, gene_ids)`; non-finite and non-positive values in
+`pvalue` are replaced with a small positive number internally, so the dot-symbol
+mode (`symbol = "dot"`) can display them on a log scale. As with other
+enrichplot figures, a single plot can be recoloured with a `fill` scale (e.g.
+`scale_fill_gradientn(colors = ...)`), and `label_format` wraps long term labels.
 
 ## Tree plot
 
@@ -579,6 +641,63 @@ plot_list(p5, p6, p7,
 Panel A keeps every category label while only outlining the groups; panel B replaces the category labels with group names; panel C shows both. If the `ggforce` package is installed, the outlines in this figure are drawn as `ggforce`'s concave hulls; otherwise they fall back to `ggplot2::stat_ellipse()`, as described above.
 
 
+
+### Legends, colours and input contracts
+
+`emapplot()` draws two optional annotation guides: a category-size legend for
+compareCluster pie charts and a group legend for clustered views. Turn them off
+independently with `show_category_size_legend = FALSE` and
+`group_legend = FALSE`; neither changes the nodes themselves. Node colour
+follows the `color` argument, which accepts a result column (`"p.adjust"`,
+`"qvalue"`, or `"NES"` for GSEA results, with a dedicated NES scale) or a
+literal colour such as `"grey40"`. Group fills are a `fill` scale named
+`groups`, so `+ scale_fill_manual(values = ...)` on the returned `ggplot`
+recolours clusters, and `+ ggraph::scale_edge_width(range = c(0.2, 1.5))`
+stretches the edge-width mapping controlled by `min_edge` / `size_edge`.
+
+```{r}
+#| label: fig-emap-legend-colour
+#| fig-width: 12
+#| fig-height: 6
+#| fig-scap: |
+#|   Enrichment maps with a literal grey node colour (A) and no category-size
+#|   annotation legend (B).
+#| fig-cap: |
+#|   **Controlling emapplot legends and node colours.**
+a <- emapplot(edo, showCategory = 8, color = "grey40")
+b <- emapplot(edo, showCategory = 8,
+              color = "p.adjust", show_category_size_legend = FALSE)
+plot_list(a, b, ncol = 2, tag_levels = "A")
+```
+
+The input must be a canonical result object (`enrichResult`, `gseaResult` or
+`compareClusterResult`), not a data.frame or `data.table`, and a term-similarity
+matrix is required — hence the `pairwise_termsim()` call in every example. That
+function lives in `enrichplot`, not `clusterProfiler`; `library(enrichplot)` is
+therefore needed even when the enrichment itself came from `clusterProfiler`.
+For custom gene sets (e.g. MSigDB c5), use the universal GSEA path
+`compareCluster(..., fun = "GSEA", TERM2GENE = ...)` before
+`pairwise_termsim()` + `emapplot()`. If you want a non-standard significance
+cutoff, filter the result object before plotting (`filter(ego, p.adjust < 1e-8)`)
+instead of looking for a plot-level threshold argument.
+
+With `node_label = "group"` the clusters come from `kmeans`, which is
+stochastic. Set the seed immediately before **each** plot when you need the
+same grouping and layout to be reproducible; `set.seed()` once at the top is
+not enough. Old `cluster.params` / `layout.params` arguments from the pre-`ggtangle`
+implementation are gone: `label_format`, `nWords`, `node_label`,
+`node_label_size` and `size_edge` are now top-level arguments.
+
+To label only a subset of terms while keeping every node visible, combine
+`node_label = "none"` with a filtered copy of `p$data`:
+
+```{r}
+#| eval: false
+p <- emapplot(edo, showCategory = 125, node_label = "none")
+sel <- p$data[p$data$label %in% c("term A", "term B"), ]
+p + ggrepel::geom_text_repel(data = sel,
+        aes(x = .data$x, y = .data$y, label = .data$label))
+```
 
 ## Exporting a network with its layout {#sec-network-export}
 

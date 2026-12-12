@@ -215,7 +215,29 @@ ego <- enrichGO(de, OrgDb = org.Hs.eg.db, ont = "BP", readable = TRUE)
 goplot(ego)
 ```
 
-The older `plotGOgraph()` is deprecated and now delegates to `goplot()`; use `goplot()` in new code.
+The older `plotGOgraph()` is deprecated and now delegates to `goplot()`; use
+`goplot()` in new code. The replacement keeps the induced GO DAG and draws the
+same significance colour bar, so the usual question "how do I add a legend to
+`plotGOgraph()`?" is answered simply by switching functions. The legend is
+named after `color` (default `p.adjust`) and can be renamed or repositioned on
+the returned `ggplot` (`labs(fill = "p.adjust")`,
+`theme(legend.position = "bottom")`). To reproduce the older graph's look,
+choose label nodes and a yellow-to-red palette:
+
+```{r}
+#| label: fig-goplot-legacy-look
+#| fig-height: 10
+#| fig-width: 8
+#| warning: false
+#| fig-cap: "**GO DAG with the plotGOgraph-style node labels and palette.**"
+#| fig-scap: "GO DAG with the plotGOgraph-style node labels and palette."
+goplot(ego, geom = "label", node_label = "all",
+       colors = c("yellow", "red"))
+```
+
+`goplot()` draws one ontology at a time. If the enrichment used `ont = "ALL"`,
+keep one ontology first with `subset_ontology(ego, "BP")` (similarly `"MF"` or
+`"CC"`).
 
 ## Next steps
 

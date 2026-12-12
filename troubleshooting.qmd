@@ -131,7 +131,7 @@ x <- enrichKEGG(gene, organism = "hsa", use_internal_data = TRUE)
 
 ## Showing specific pathways {#showing-specific-pathways}
 
-By default, all the visualization methods provided by `r Biocpkg("enrichplot")` display most significant pathways. If users are interested to show some specific pathways (e.g. excluding some unimportant pathways among the top categories), users can pass a vector of selected pathways to the `showCategory` parameter in `dotplot()`, `barplot()`, `treeplot()`, `cnetplot()` and `emapplot()` etc.
+By default, all the visualization methods provided by `r Biocpkg("enrichplot")` display most significant pathways. If users are interested to show some specific pathways (e.g. excluding some unimportant pathways among the top categories), users can pass a vector of selected pathways to the `showCategory` parameter in `dotplot()`, `barplot()`, `treeplot()`, `cnetplot()` and `emapplot()` etc. The vector may contain term descriptions or stable term IDs such as `"GO:0008150"`; both are resolved to the plotted terms before the graph is built, so selecting by ID and selecting by description produce the same figure.
 
 
 See @fig-selectedPaths for a side-by-side comparison of default top categories versus user-selected pathways.
