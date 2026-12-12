@@ -49,11 +49,21 @@ x = enrichDO(de)
 filter(x, p.adjust < .05)
 ```
 
-`p.adjust` is the multiple-testing-adjusted p-value and is the most robust
-column for a primary reporting filter. A `qvalue` column, when present, is a
-separate Storey-style estimate and may contain `NA` if q-value estimation
-fails; filtering on `qvalue` therefore needs an explicit policy for missing
-values rather than assuming that every row has a usable q-value.
+`p.adjust` is the multiple-testing-adjusted p-value returned by
+`stats::p.adjust()`. A `qvalue` column is a separate Storey estimate returned by
+`qvalue::qvalue()`; `p.adjust(method = "fdr")` is not equivalent to it. Failed
+q-value estimation leaves `NA` rather than silently copying `p.adjust`, so
+filtering on `qvalue` needs an explicit policy for missing values.
+
+Cutoffs are applied at different stages for ORA and GSEA. ORA results keep every
+tested term in `@result`; the `pvalueCutoff` and `qvalueCutoff` filters are
+applied when the object is converted to a data frame. One `NA` q-value disables
+the ORA `qvalueCutoff` for the whole result. GSEA functions have no
+`qvalueCutoff`: `pvalueCutoff` filters both `pvalue` and `p.adjust` when the
+result object is constructed, so the rows of `@result` are already filtered.
+GSEA result rows are ordered by `p.adjust`, with `|NES|` breaking ties; the
+`rank` column records the position of the maximum running score when `ES >= 0`
+and of the minimum when `ES < 0`.
 
 ## arrange
 ```{r}
