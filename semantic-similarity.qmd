@@ -40,7 +40,11 @@ The frequency of a term t is defined as:
 
 $$p(t) = \frac{n_{t'}}{N} | t' \in \left\{t, \; children\: of\: t \right\}$$
 
-where $n_{t'}$ is the number of term $t'$, and $N$ is the total number of terms in GO corpus.
+where $n_{t'}$ is the annotation count of term $t'$ and the sum runs over $t$ and
+its descendants; $N$ is the total annotation frequency in the corpus, not the
+number of terms. Because the probability is built from annotation occurrences
+propagated through the ontology graph, IC values change when the ontology
+snapshot, the ancestor/offspring relations, or the annotation data change.
 
 Thus the information content is defined as:
 
