@@ -230,6 +230,16 @@ among gene products and gene clusters which are annotated by multiple GO
 terms are also calculated by these combining methods.
 
 
+::: {.callout-note}
+### One-term edge case
+
+Older `GOSemSim` releases reduced every combine method except `"avg"` to `max()`
+when the score matrix had a single row or column, so a gene annotated by one GO
+term could score 1 against any partner sharing it. Current releases compute BMA
+correctly for a $1 \times n$ matrix; see
+[practical pitfalls](semantic-similarity.qmd#sec-semantic-similarity-pitfalls).
+:::
+
 `r Biocpkg("GOSemSim")` provides `geneSim()` to calculate semantic similarity between two gene products, and `mgeneSim()` to calculate semantic similarity among multiple gene products.
 
 ```{r}

@@ -14,6 +14,14 @@
 
 Use similarity to organize a result set after checking its input, background, and database provenance. For method-specific examples, continue to [GO](go-semantic-similarity.qmd#GOSemSim), [DO](do-semantic-similarity.qmd#DOSE-semantic-similarity), or [MeSH](mesh-semantic-similarity.qmd#meshes-semantic-similarity).
 
+```{r}
+#| echo: false
+#| message: false
+#| cache: false
+#|
+source("_common.R")
+```
+
 
 
 
@@ -149,6 +157,156 @@ The `BMA` method, used the **B**est-**M**atch **A**verage strategy, calculates t
 
 $$sim_{BMA}(g_1, g_2) = \frac{\displaystyle\sum_{1=i}^m \max_{1 \le j \le n}sim(go_{1i}, go_{2j}) + \displaystyle\sum_{1=j}^n \max_{1 \le i \le m}sim(go_{1i}, go_{2j})} {m+n}$$
 
+
+## Practical pitfalls learned from closed issues {#sec-semantic-similarity-pitfalls}
+
+A similarity score looks like a number between 0 and 1, but its meaning depends
+on the measure, the ontology snapshot, the annotation corpus and the way multiple
+term scores are combined. The notes below collect failure modes reported and
+resolved in the GOSemSim, DOSE and meshes issue trackers. They are about *when a
+result silently changes meaning*, not about function syntax.
+
+### The score is not a calibrated probability
+
+- **Resnik is unnormalised** ([GOSemSim #23](https://github.com/YuLab-SMU/GOSemSim/issues/23)).
+  The implementation first divides IC by the largest finite IC in the ontology
+  (`mic`) and then takes the maximum over common ancestors. A term compared with
+  itself therefore scores `IC(t)/mic`, which equals 1 only for the most
+  informative term: a Resnik diagonal need not be 1. Lin and Jiang are
+  algebraically 1 on the diagonal; Wang hard-codes 1 for identical terms. Do not
+  use the diagonal as a universal sanity check.
+- **`Inf` and `NA` have different causes** ([GOSemSim #25](https://github.com/YuLab-SMU/GOSemSim/issues/25),
+  [#18](https://github.com/YuLab-SMU/GOSemSim/issues/18)). IC is `-log(p)` from
+  annotation counts propagated through the ontology, so `Inf` means the term has
+  no annotation in that species. IC-based methods are species-specific and may
+  return `NA` for terms absent from the chosen `OrgDb`; graph-only Wang still
+  returns a number because it needs no annotation counts. IC methods require
+  `computeIC = TRUE`.
+- **Wang ignores the sub-ontology** ([GOSemSim #14](https://github.com/YuLab-SMU/GOSemSim/issues/14),
+  [#30](https://github.com/YuLab-SMU/GOSemSim/issues/30)). BP, MF and CC live in
+  one DAG, and `ont` selects among ontologies (GO versus DO), not among GO
+  branches: passing `ont = "MF"` instead of `"BP"` does not change a Wang score.
+  The semantic-value cache was once keyed by GO ID alone, so the first ontology
+  computed for a term leaked into the others; the cache key now includes the
+  ontology. Cross-ontology term pairs generally score 0.
+- **Relationship types cannot be filtered** ([GOSemSim #8](https://github.com/YuLab-SMU/GOSemSim/issues/8)).
+  `GO.db` records `RelationshipType` (`isa`, `part_of`, `regulates`, ...), but the
+  similarity code keeps only ancestor relations. Wang uses fixed edge weights
+  (0.8 `is_a`, 0.6 `part_of`, 0.7 other); IC and TCSS use the ancestor closure.
+  There is no supported "only `is_a`" mode — only evidence-code filtering via
+  `dropCodes`.
+
+### A one-row or one-column matrix silently changes the combine rule
+
+In older versions, [`combineScores()`](https://github.com/YuLab-SMU/GOSemSim/issues/52)
+returned `max(SimScores)` whenever the score matrix was a vector or had a single
+row or column, for every combine method except `"avg"` — the BMA formula was
+never reached ([GOSemSim #48](https://github.com/YuLab-SMU/GOSemSim/issues/48),
+[#17](https://github.com/YuLab-SMU/GOSemSim/issues/17)). `mgoSim()`, `geneSim()`,
+`clusterSim()` and `mclusterSim()` all inherit this: a gene with one GO term
+scored 1 against any gene sharing that term, regardless of how many other terms
+the partner had. For a $1 \times n$ matrix the BMA value is
+$(\max(S) + \sum S)/(n + 1)$. The behaviour is fixed in current releases, but
+when comparing scores across genes or clusters, check that both sides contribute
+more than one term, or combine term-level scores from `termSim()` yourself.
+
+The edge case is reproducible without any annotation database:
+
+```{r}
+#| label: bma-single-term
+#| cache: false
+S <- matrix(c(1, 0.4, 0.2), nrow = 1)
+c(`1 x 3` = GOSemSim::combineScores(S, "BMA"),
+  `2 x 3` = GOSemSim::combineScores(rbind(S, S), "BMA"))
+```
+
+The one-row call now returns 0.65, the value of $(\max(S)+\sum S)/(n+1)$; older
+releases returned 1 for the same input.
+
+### Inputs, missing rows and the annotation corpus
+
+- **Genes without annotations disappear** ([GOSemSim #19](https://github.com/YuLab-SMU/GOSemSim/issues/19),
+  [#20](https://github.com/YuLab-SMU/GOSemSim/issues/20)). `mgeneSim()` and
+  `mclusterSim()` drop entries whose self-similarity is `NA`, so the output
+  matrix can be smaller than the input vector. Check `dim()` against
+  `length(genes)`; to compare gene sets by their annotations directly, pass GO
+  term vectors to `mgoSim()`.
+- **Filtering evidence codes invalidates cached IC** ([GOSemSim #34](https://github.com/YuLab-SMU/GOSemSim/issues/34)).
+  IC is computed when `godata()` loads the corpus. Dropping `IEA` changes the
+  corpus, so IC must be recomputed on the filtered set; with an `OrgDb` source
+  only `GO` and `ONTOLOGY` are selected, and evidence codes cannot be expressed.
+  Select `GO`, `ONTOLOGY` and `EVIDENCE` yourself, filter, and pass the data
+  frame to `godata()` with `computeIC = TRUE`.
+- **The term universe must come from the installed `GO.db`** ([GOSemSim #33](https://github.com/YuLab-SMU/GOSemSim/issues/33)).
+  IC computation once took its term list from a `gotbl.rda` shipped in `data/`
+  and last rebuilt in 2021, so newly introduced terms had no IC and inflated
+  other terms through the denominator. The fix derives the universe from the
+  installed `GO.db` — one more reason to record ontology versions in a
+  reproducible report.
+- **`buildGOmap()` input is gene → GO** ([GOSemSim #47](https://github.com/YuLab-SMU/GOSemSim/issues/47)).
+  Its first column is a gene ID and the second a GO ID, the reverse of
+  clusterProfiler's `TERM2GENE` (GO → gene). Align columns and names when moving
+  annotations between packages. Cross-species gene similarity still requires
+  mapping orthologs onto a shared annotation source and supplying term sets
+  directly ([GOSemSim #22](https://github.com/YuLab-SMU/GOSemSim/issues/22)).
+
+The `godata()` data-frame route makes the evidence-code caveat concrete. The
+frame needs `GO` and `ONTOLOGY` columns and treats its first column as the gene
+ID; an extra `EVIDENCE` column is harmless because we do the filtering ourselves:
+
+```{r}
+#| label: ic-evidence-filter
+#| cache: false
+#| message: false
+ann <- data.frame(
+  gene     = c("g1", "g1", "g2", "g2", "g3", "g3", "g4", "g4"),
+  GO       = c("GO:0006915", "GO:0008219", "GO:0006915", "GO:0006260",
+               "GO:0008219", "GO:0006260", "GO:0006915", "GO:0007049"),
+  ONTOLOGY = "BP",
+  EVIDENCE = c("IDA", "IEA", "IDA", "IEA", "IDA", "IEA", "IMP", "IDA")
+)
+sd_full   <- GOSemSim::godata(annoDb = ann, ont = "BP", computeIC = TRUE)
+sd_no_iea <- GOSemSim::godata(annoDb = ann[ann$EVIDENCE != "IEA", ],
+                              ont = "BP", computeIC = TRUE)
+c(full = sd_full@IC["GO:0006915"], without_IEA = sd_no_iea@IC["GO:0006915"])
+```
+
+The IC of the same term changes because the annotation corpus changed: the
+filtered `sd_no_iea` is the object that downstream similarity must use.
+
+### Scale, parallelism and release coupling
+
+- **Quadratic cost dominates** ([GOSemSim #16](https://github.com/YuLab-SMU/GOSemSim/issues/16),
+  [#31](https://github.com/YuLab-SMU/GOSemSim/issues/31)). For about 15,000 genes
+  the pairwise matrix has more than $10^8$ entries; the reported benchmark was
+  ~16.6 h on one core. Caching ontology mappings removed repeated setup cost,
+  but `BPPARAM` parallelises only the cheap combine step and can be *slower* than
+  serial (2.33 s versus 2.89 s with four workers) because every task ships the
+  whole term matrix. Pre-filter `semData@geneAnno`, chunk large jobs (500–1000
+  genes) and parallelise at the OS level.
+- **IC is a corpus statistic, not a constant** ([DOSE #27](https://github.com/YuLab-SMU/DOSE/issues/27)).
+  The denominator used for IC is the total annotation frequency propagated
+  through the graph (`sum(docount)`), not the number of terms
+  (`length(docount)`). Values legitimately change with the ontology snapshot and
+  annotation release, which is why the definition above uses total annotation
+  frequency for $N$.
+- **Version skew breaks dependent packages** ([DOSE #92](https://github.com/YuLab-SMU/DOSE/issues/92),
+  [#91](https://github.com/YuLab-SMU/DOSE/issues/91)). DOSE 2.4.0 failed to
+  install because it called an unexported `GOSemSim` symbol; installing the
+  GitHub devel build resolves it. `enrichDO()` also downloads `HDO.sqlite` on
+  first use and re-checks its md5 on later calls, which blocks offline clusters
+  unless the cache is pre-seeded; the devel branch permits offline use once the
+  file exists.
+- **`MeSHDb` resources are not interchangeable** ([meshes #8](https://github.com/YuLab-SMU/meshes/issues/8)).
+  `AnnotationHub::query()` can return several MeSH resources and `[[1]]` is not
+  guaranteed to be the right species; the object must contain a `DATA` table
+  with `GENEID`, `MESHCATEGORY`, `MESHID` and `SOURCEDB`. The
+  [MeSH chapter](mesh-semantic-similarity.qmd#meshes-supported-organisms) shows
+  how to filter by title before calling `meshdata()`.
+
+Before comparing similarity scores, fix and report the ontology release,
+annotation source, organism, evidence-code filter, measure and combine method:
+a number without those six items is not reproducible.
 
 ## Summary
 
