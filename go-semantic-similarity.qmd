@@ -39,7 +39,20 @@ library(GOSemSim)
 hsGO <- godata(annoDb = 'org.Hs.eg.db', ont="MF")
 ```
 
-User can set `computeIC=FALSE` if they only want to use Wang's method.
+User can set `computeIC=FALSE` if they only want to use Wang's method, which
+depends only on the GO graph and needs no annotation frequencies.
+
+Evidence-code filtering is expressed through a term-to-gene data frame with an
+`EVIDENCE` column passed to `godata()`; an `OrgDb` cannot encode that filter. IC
+is then recomputed from the filtered annotations. The set of terms scored also
+depends on the ontology source: older releases selected terms from a bundled
+`gotbl` snapshot, leaving GO terms added to `GO.db` afterwards without an IC
+value, whereas current releases derive the term universe from `GO.db` itself.
+
+`GOALL` and `ONTOLOGYALL` are annotation columns, not key types. Passing either
+as `keytype` makes `computeIC()` see each gene annotated to its terms **and all
+their ancestors**, double-counting annotations and changing every IC value.
+Use a gene-ID key type and keep the ALL columns for filtering result rows.
 
 
 ## Supported organisms {#gosemsim-supported-organisms}
@@ -79,6 +92,11 @@ go2 = c("GO:0009055","GO:0005515")
 mgoSim(go1, go2, semData=hsGO, measure="Wang", combine=NULL)
 mgoSim(go1, go2, semData=hsGO, measure="Wang", combine="BMA")
 ```
+
+Wang's method ignores the `ont` argument: GO sub-ontologies are encoded in one
+graph in `GO.db`, and `ont` is reserved for choosing a different ontology such
+as DO. With `combine = NULL`, cross-branch similarities are reported directly
+and can be inspected instead of being folded into a score.
 
 ## TCSS: Topology-based Clustering Semantic Similarity {#sec-tcss}
 
