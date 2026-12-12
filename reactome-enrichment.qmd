@@ -81,6 +81,29 @@ retry(viewPathway("E2F mediated regulation of DNA replication",
             foldChange = geneList))
 ```
 
+`viewPathway()` returns a ggraph object, so its fold-change colours can be
+replaced with a **colour** scale (node colour is on `colour`, not `fill`):
+
+```{r}
+#| eval: false
+viewPathway("E2F mediated regulation of DNA replication",
+            readable = TRUE, foldChange = geneList) +
+  scale_color_gradient2(low = "blue", mid = "white", high = "red",
+                        midpoint = 0, name = "fold change")
+```
+
+The ORA and GSEA summary plots come from `enrichplot` and share its label
+controls: `label_format` wraps long pathway descriptions and `font.size` sets
+the axis text size.
+
+```{r}
+#| eval: false
+dotplot(x, showCategory = 10, label_format = 20, font.size = 10)
+barplot(x, showCategory = 10, label_format = 20)
+```
+
+Network edges in `cnetplot()` are controlled by `color_edge` and `size_edge`;
+the older ggraph-era `colorEdge` / `size` arguments no longer apply.
 
 ## Next steps
 
