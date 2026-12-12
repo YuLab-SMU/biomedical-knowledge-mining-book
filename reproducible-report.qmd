@@ -89,6 +89,10 @@ file.exists(file.path(results_dir, "sessionInfo.txt"))
 
 For a project that will be rerun, record the source commit, lockfile or environment specification, operating system, and any local database files. If a knowledge source is downloaded, keep its serialized copy or checksum alongside the analysis.
 
+Results can drift between package versions for two unrelated reasons. In ORA, the enrichment backend previously carried zero-overlap terms (`Count = 0`) into multiple-testing correction, inflating `p.adjust` and `qvalue`; current versions exclude them before adjustment. In GSEA, enrichment scores now align with `fgsea`, but multilevel p-values are Monte Carlo estimates and single-run values vary when `sampleSize` / `nPermSimple` are small. A change in the number of significant terms after an upgrade is therefore not by itself evidence that either version is wrong.
+
+GSEA p-values come from `fgsea::fgseaMultilevel()`, which is tuned by `fgseaSimple()` using gene sampling. Set `seed = TRUE` (or a specific number) to make a GSEA run reproducible; `compareCluster()` forwards `seed` to its `fun`. Without a seed, borderline term lists will differ between otherwise identical runs.
+
 ## Report results with their scope
 
 A concise results section should state:
