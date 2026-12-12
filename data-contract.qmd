@@ -205,6 +205,8 @@ custom_gsea <- GSEA(
 
 Convert a result to a data frame when exporting or joining it with another table, but keep the original object for visualization. A bare table of pathway statistics does not contain enough information for functions such as `cnetplot()` or `gseaplot2()` to reconstruct gene–term membership.
 
+The raw `@result` slot and `as.data.frame(object)` are not interchangeable. ORA objects retain every tested term in `@result` and apply significance cutoffs only during conversion to a data frame; `pairwise_termsim()` and the plotting methods read the raw slot so that `showCategory` can select terms the cutoffs removed. This makes it possible to draw a non-significant term of interest in an automated report without re-running the enrichment with looser thresholds.
+
 ```{r}
 #| eval: false
 ora_table <- as.data.frame(ora_result)
