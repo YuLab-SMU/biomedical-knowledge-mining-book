@@ -366,6 +366,42 @@ if (require("org.Hs.eg.db") && require("clusterProfiler")) {
 }
 ```
 
+## Inputs, layouts and external GSEA results
+
+The GSEA views share one input contract: the running enrichment score is drawn
+from the `geneList` stored in a `gseaResult`. Consequently `gseaplot2()` cannot
+take a `compareClusterResult` (it has no `geneList` slot) or a
+`merge_result()` output, and `ridgeplot()` has methods only for `gseaResult` and
+`mnseaResult` — an ORA `enrichResult` has no per-gene ranked values to plot. For
+a multi-group comparison, keep the ranked lists in `cc@geneClusters` and rerun
+GSEA per group to obtain individual `gseaResult` objects, or use the
+comparison-aware views (`dotplot()`, `ridgeplot()`, `emapplot()`) on the
+comparison object. For custom gene sets, the universal entry is
+`compareCluster(..., fun = "GSEA", TERM2GENE = ...)`; make sure the gene IDs in
+each ranked list match those in `TERM2GENE`.
+
+Results produced outside clusterProfiler can be brought into the same contract:
+
+```{r}
+#| eval: false
+library(enrichplot)
+x <- as_gseaResult(my_gsea_table)   # or import_fgsea(fgsea_result)
+gseaplot2(x, geneSetID = 1)
+```
+
+Two layout details come up often. `gseaplot2()` stacks its panels vertically,
+so `rel_heights = c(1.5, .5, 1)` controls their relative heights (there is no
+relative-width argument); several plots can be placed side by side afterwards
+with patchwork. Both `gseaplot()` and `gseaplot2()` return a ggplot, so title
+and axis fonts can be changed with `theme()` (`gseaplot2()` also has a
+`base_size` argument). There is no upper limit on the number of gene sets in
+one figure — a plot that looks incomplete is usually just clipped by the
+graphics device; export with an explicit height via `ggsave()`.
+
+Finally, the `dotplot()` formula interface works for GSEA measures too: with
+`Count` as leading-edge genes and `setSize` as the gene-set size, a gene-ratio
+dot size is `dotplot(x, showCategory = 10, size = ~Count/setSize)`.
+
 ## Next steps
 
 - For common term summaries, see [summary plots](enrichplot-summary.qmd#sec-visualization-summary).
