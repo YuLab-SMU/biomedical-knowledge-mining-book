@@ -389,14 +389,34 @@ x <- as_gseaResult(my_gsea_table)   # or import_fgsea(fgsea_result)
 gseaplot2(x, geneSetID = 1)
 ```
 
-Two layout details come up often. `gseaplot2()` stacks its panels vertically,
-so `rel_heights = c(1.5, .5, 1)` controls their relative heights (there is no
-relative-width argument); several plots can be placed side by side afterwards
-with patchwork. Both `gseaplot()` and `gseaplot2()` return a ggplot, so title
-and axis fonts can be changed with `theme()` (`gseaplot2()` also has a
-`base_size` argument). There is no upper limit on the number of gene sets in
-one figure — a plot that looks incomplete is usually just clipped by the
-graphics device; export with an explicit height via `ggsave()`.
+Both `gseaplot()` and `gseaplot2()` return a **`gglist`**, an ordered list of
+the ggplot panels rather than a single ggplot. Adding `theme()` to the returned
+object applies it to every panel, and `gseaplot2()` also has a `base_size`
+argument. Individual panels can be addressed by index:
+
+```{r}
+#| eval: false
+p <- gseaplot2(x, geneSetID = 1:3)
+p[[1]] <- p[[1]] + annotate("text", x = 0, y = 0, label = "running score")
+p
+```
+
+`gglist` objects are not `grob`s, so older compositions with
+`cowplot::plot_grid()` or `ggarrange()` fail. Use `aplot::plot_list(gglist = p)`,
+`patchwork::wrap_plots(p)`, or convert with `aplot::gglistGrob()` /
+`cowplot::as_grob()` before passing the plot to those functions. The same
+list can be trimmed before export, for example `p <- gseaplot2(x,
+geneSetID = 1:3, subplots = 1:2)` followed by
+`export::graph2ppt(file = "gsea.pptx", p, width = 6, height = 6)`.
+
+`gseaplot2()` stacks its panels vertically, so `rel_heights = c(1.5, .5, 1)`
+controls their relative heights; there is no relative-width argument. There is
+no upper limit on the number of gene sets in one figure — a plot that looks
+incomplete is usually clipped by the graphics device. When saving from inside
+a function, pass the object explicitly (`ggsave("gsea.pdf", plot = p, height =
+18, width = 8)`): the default `plot = last_plot()` only works when the plot was
+printed at the top level, and a `gglist` created inside a function is never
+registered there.
 
 Finally, the `dotplot()` formula interface works for GSEA measures too: with
 `Count` as leading-edge genes and `setSize` as the gene-set size, a gene-ratio
