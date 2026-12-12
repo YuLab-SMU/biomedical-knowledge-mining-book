@@ -106,9 +106,16 @@ library(AnnotationHub)
 library(MeSHDbi)
 ah <- AnnotationHub(localHub=TRUE)
 hsa <- query(ah, c("MeSHDb", "Homo sapiens"))
-file_hsa <- hsa[[1]]
-db <- MeSHDbi::MeSHDb(file_hsa)
+## query() can return several resources; select the species-specific MeSHDb
+md <- metadata(hsa)
+hsa <- hsa[grepl("Homo sapiens", md$title)]
+db <- MeSHDbi::MeSHDb(hsa[[1]])
 ```
+
+The selected resource must be a `MeSHDb` whose `DATA` columns include
+`GENEID`, `MESHCATEGORY`, `MESHID` and `SOURCEDB`; selecting `hsa[[1]]` without
+checking is unreliable because `AnnotationHub::query()` does not guarantee the
+order of its hits.
 
 
 The semantic data can be prepared by the `meshdata()` function:
