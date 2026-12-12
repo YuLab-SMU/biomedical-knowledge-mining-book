@@ -50,6 +50,8 @@ universe
 ```
 :::
 
+The `qvalue` column estimates the proportion of true null hypotheses (π₀) from the observed p-value distribution. Terms with zero overlap are removed before adjustment, so the upper tail of that distribution is truncated and π₀ can be estimated far too low; random gene lists then receive small q-values for nearly every term. Current versions fix `lambda = 0.05` so π₀ no longer depends on that truncation. When every retained p-value is below 0.05, π₀ is still estimated as zero and the q-value column remains `NA` — inspect `p.adjust` in that case.
+
 While mathematically sound, this classic model makes a naive assumption: it assumes that every gene has an *equal probability* of being detected. We will see how to fix this systematic bias later in the [Weighted Enrichment Analysis](enrichment-network.qmd#weighted-enrichment) section.
 
 ## Gene Set Enrichment Analysis (GSEA) {#gsea-algorithm}
