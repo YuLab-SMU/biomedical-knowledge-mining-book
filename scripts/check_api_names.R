@@ -40,6 +40,12 @@ ALLOWLIST <- c(
   "barplot.enrichResult",
   # internal helper of enrichit, quoted in prose about minGSSize/maxGSSize bounds
   "get_geneSet_index",
+  # internal helper of enrichplot (not exported), quoted in prose about
+  # how label_format wraps tree tip labels
+  "default_labeller",
+  # internal helper of GOSemSim (not exported), quoted in prose about
+  # why GOALL/ONTOLOGYALL are not valid keytypes
+  "computeIC",
   # exported by ggtangle, which is not in the pool below
   "geom_edge",
   # exported by packages the book points at without depending on them

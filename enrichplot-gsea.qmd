@@ -402,7 +402,7 @@ p
 ```
 
 `gglist` objects are not `grob`s, so older compositions with
-`cowplot::plot_grid()` or `ggarrange()` fail. Use `aplot::plot_list(gglist = p)`,
+`cowplot::plot_grid()` or `ggpubr::ggarrange()` fail. Use `aplot::plot_list(gglist = p)`,
 `patchwork::wrap_plots(p)`, or convert with `aplot::gglistGrob()` /
 `cowplot::as_grob()` before passing the plot to those functions. The same
 list can be trimmed before export, for example `p <- gseaplot2(x,
