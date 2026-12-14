@@ -244,6 +244,15 @@ PY
 | `check_versions.R` | `REPRODUCIBILITY.md` 版本表与本地已装版本是否一致（本地专用） |
 | `check_figure_sizes.py` | 单张图超过 4 MiB（需先 `quarto render`） |
 
+### `check_api_names.R` 报错的处理方式
+
+正文里裸写 `foo()` 必须命中 POOL（`scripts/check_api_names.R` 里的包集合）、ALLOWLIST 或 pkg_like，否则 CI 的 `Validate function names against installed package exports` 步骤直接 fail——它不查 URL，链接检查抓不到。按名字的实际来源分两类处理，不要一律塞进 allowlist：
+
+- **真有导出它的包**：在正文里补命名空间（`ggpubr::ggarrange()`、`ggrepel::geom_text_repel()`、`ggtangle::get_graph()`）。代码块里通常已经写了命名空间，照抄即可。qualified mention 在包已安装时会核对导出表，未安装时记为 unchecked（不报错），所以 CI 没装该包也安全。
+- **内部函数 / 非导出**：`enrichplot:::default_labeller()`、`GOSemSim:::computeIC()` 这类只存在于 namespace 内部、读者不能调用的函数，才加进 ALLOWLIST，并注明“谁的内部函数 + 为什么正文会提到”。已有的 `get_geneSet_index`、`geom_edge` 是同一模式。
+
+历史：`49129934407` 及前两次周构建（`48974628017`、`48944216606`）都只死在这一步，7 个名字；2026-12-14 提交 `925c61c` 按上述两类修法修复。本地复现秒级：`export R_LIBS_USER=~/Rlib && Rscript scripts/check_api_names.R`，不要拿约 1 小时的完整渲染当内循环。
+
 **新增检查时必须像 `5ecfdbe` 那样先证明它能抓到目标缺陷**：把检查脚本拿到修复前的产物上跑一次，确认它 exit 1。只证明“现在能过”不算数——第 1 批的全部问题就是在所有既有检查都绿着的情况下发布的。
 
 构建 warning 要区分“已有文件的非致命格式 warning”和“本次修改导致的错误”，不能因为 exit code 为 0 就忽略新的代码或链接问题。
