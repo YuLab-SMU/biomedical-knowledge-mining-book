@@ -172,10 +172,10 @@ stopifnot(ncol(TERM2GENE) == 2, ncol(TERM2NAME) == 2)
 stopifnot(all(TERM2GENE[[1]] %in% TERM2NAME[[1]]))
 ```
 
-A GMT can also be read as a *named list* of gene sets, for example via
-`geneIds(getGmt())`. That is not a `TERM2GENE` table: `enricher()` and `GSEA()`
-reject it with an opaque data.frame row-length error. Use `read.gmt()` to obtain
-the two-column membership table instead.
+A GMT can also be read as a *named list* of gene sets by some GMT readers. That
+is not a `TERM2GENE` table: `enricher()` and `GSEA()` reject it with an opaque
+data.frame row-length error. Use `read.gmt()` to obtain the two-column
+membership table instead.
 
 The gene IDs in `TERM2GENE`, the selected gene vector, and the universe must use the same namespace. If the annotation uses symbols but the input uses Entrez IDs, map one side before testing; do not expect a text label conversion to repair a namespace mismatch.
 

@@ -40,6 +40,12 @@ ALLOWLIST <- c(
   "barplot.enrichResult",
   # internal helper of enrichit, quoted in prose about minGSSize/maxGSSize bounds
   "get_geneSet_index",
+  # internal helpers named in issue-derived troubleshooting prose: simplify_ALL
+  # and simplify_internal live in clusterProfiler's namespace but are not
+  # exported; check_gene_id is internal to enrichit
+  "simplify_ALL",
+  "simplify_internal",
+  "check_gene_id",
   # internal helper of enrichplot (not exported), quoted in prose about
   # how label_format wraps tree tip labels
   "default_labeller",
