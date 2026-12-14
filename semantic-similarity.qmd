@@ -86,6 +86,19 @@ The Jiang and Conrath's method is defined as:
 
 $$sim_{Jiang}(t_1,t_2) = 1-\min(1, IC(t_1) + IC(t_2) - 2IC(MICA))$$
 
+::: {.callout-note}
+### Implementation note: IC is normalised
+
+The formulas above use raw information content. The implementations divide
+every finite IC by the largest finite IC in the ontology (`mic`) before
+applying them. Resnik therefore returns $IC(MICA)/mic$, a rescaled 0–1 score:
+the ranking of term pairs is unchanged, but the number is not the raw
+$IC(MICA)$ shown above. Lin and Rel are scale-invariant and give the same value
+either way. Jiang is evaluated on normalised IC, which keeps it in 0–1; with
+raw IC the formula would saturate at 0 for most pairs in a large ontology.
+State which scale was used when quoting a Resnik score.
+:::
+
 
 
 ## Graph-based methods
