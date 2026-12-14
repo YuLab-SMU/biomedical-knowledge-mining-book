@@ -125,6 +125,15 @@ A very similar concept is Fold Enrichment, which is defined as the ratio of two 
 mutate(x, FoldEnrichment = parse_ratio(GeneRatio) / parse_ratio(BgRatio))
 ```
 
+Because it is a ratio of two proportions, `FoldEnrichment` is at least 1 by
+construction. ORA has no signed fold change, so "negative enrichment" cannot
+appear in an ORA table — direction comes from GSEA's signed `NES`.
+
+For GO results, the `GeneRatio` and `BgRatio` denominators also differ between
+BP, MF, and CC: each ontology has its own annotated gene universe under the
+same `OrgDb`, and the reported `BgRatio` is the denominator actually used for
+that ontology. The difference is expected, not a mapping error.
+
 Note that an enrichment result **already carries these columns**, so the `mutate()` calls above are demonstrations of the arithmetic rather than something you have to do:
 
 ```{r}

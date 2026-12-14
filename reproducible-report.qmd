@@ -93,6 +93,13 @@ Results can drift between package versions for two unrelated reasons. In ORA, th
 
 GSEA p-values come from `fgsea::fgseaMultilevel()`, which is tuned by `fgseaSimple()` using gene sampling. Set `seed = TRUE` (or a specific number) to make a GSEA run reproducible; `compareCluster()` forwards `seed` to its `fun`. Without a seed, borderline term lists will differ between otherwise identical runs.
 
+Serialized result objects are version-bound too. An object saved by an older
+DOSE or `clusterProfiler` release can lack a slot added later — for example
+`gseaResult@termsim` in DOSE 3.15/3.16 — so loading that RDS in a newer session
+fails with a "no slot of name" error. Regenerate the result under the current
+versions rather than patching the object; an RDS is a snapshot of a class
+definition, not a portable interchange format.
+
 ## Report results with their scope
 
 A concise results section should state:

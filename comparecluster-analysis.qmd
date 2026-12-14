@@ -33,7 +33,7 @@ data(gcSample)
 str(gcSample) 
 ```
 
-Users can use a named list of gene IDs as the input that passed to the `geneCluster` parameter. 
+Users can use a named list of gene IDs as the input that passed to the `geneCluster` parameter. The names matter: `compareCluster()` derives the group column from them, and an unnamed `list(c(...), c(...))` fails with "The following `from` values were not present in `x`: .id". Name each element, or use the one-row-per-gene formula input below.
 
 ```{r}
 #| label: compare-multiple-gene-lists-enrichGO
@@ -42,6 +42,13 @@ ck <- compareCluster(geneCluster = gcSample, fun = enrichGO,
 ck <- setReadable(ck, OrgDb = org.Hs.eg.db, keyType="ENTREZID")
 head(ck) 
 ```
+
+Extra arguments in `...` are forwarded verbatim to the chosen `fun`, so only
+arguments that `fun` accepts may be passed. `OrgDb`, `keyType`, and `ont`
+belong to `enrichGO()`/`gseGO()`; `enrichKEGG()` and `enrichDO()` instead take
+`organism` and their own `keyType` and have no `OrgDb` argument. Passing `OrgDb`
+to `fun = enrichKEGG` therefore fails with "unused argument", and
+`enrichPathway()` comes from `ReactomePA` rather than `clusterProfiler`.
 
 
 ## Formula interface of compareCluster

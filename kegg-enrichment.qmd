@@ -230,6 +230,14 @@ kk <- retry(enrichKEGG(gene         = gene,
 
 This ensures that the analysis runs offline and is fully reproducible using the installed `KEGG.db` version.
 
+KEGG pathway `Description` values are normalised by stripping a trailing
+`" - Species (strain)"` suffix. The online path has applied a general suffix
+match since 4.15.2, but the local `use_internal_data = TRUE` path only gained the
+same normalisation in 4.21.1.002. A species or strain string left in pathway
+names — or a difference between an online and a local run — is therefore a
+normalisation and version boundary, not corrupt annotation; update the package
+or apply the same stripping yourself when comparing results across versions.
+
 ## KEGG ID Conversion {#sec-kegg-id-conversion}
 
 The `r Biocpkg("clusterProfiler")` package provides the `bitr_kegg()` function to support ID conversion via the KEGG API. This is particularly useful for species that do not have an `OrgDb` object but are supported by KEGG.
@@ -464,6 +472,11 @@ To view the KEGG pathway, users can use the `browseKEGG()` function, which will 
 browseKEGG(kk, 'hsa04110')
 ```
 
+`browseKEGG()` reads the `geneID` column of the result object and expects KEGG's
+default identifier namespace (Entrez for human). If the enrichment was run with
+a non-default `keyType` such as `uniprot`, the highlight lookup yields `NA` and
+no genes are marked — silently, without an error. Re-run the enrichment with the
+default KEGG ID, or convert the IDs first, before browsing.
 
 
  

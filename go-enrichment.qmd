@@ -120,6 +120,11 @@ ego <- enrichGO(gene          = gene,
 head(ego)
 ```
 
+Always set `ont` explicitly. If it is omitted, `enrichGO()` uses its default
+`ont = "MF"` and tests Molecular Function only; `ont = "ALL"` pools BP, MF and
+CC into one result. Two tables or dotplots that differ solely because one call
+set `ont = "ALL"` are both correct — they answer different questions.
+
 Any gene ID type that is supported in `OrgDb` can be directly used in GO analyses. Users need to specify the `keyType` parameter to specify the input gene ID type.
 
 For `enrichGO()`, non-`ENTREZID` inputs use an Entrez-backed representation as a memory-saving internal path when possible. If source IDs cannot be mapped to Entrez, their native `keyType` GO annotations are added to a hybrid GSON instead of being silently dropped. When no `universe` is supplied, the effective annotated hybrid background is constructed and reported by the function.
@@ -248,6 +253,14 @@ These wrappers preserve the familiar GO semantics (`OrgDb`, `ont`, and `keyType`
 
 
 Both the `enrichGO()` and `gseGO()` functions require an `OrgDb` object as the background annotation. For organisms that don't have `OrgDb` provided by `Bioconductor`, users can query one (if available) online via `r Biocpkg("AnnotationHub")`. If there is no `OrgDb` available, users can obtain GO annotation from other sources, e.g. from `r Biocpkg("biomaRt")`, or annotate the genes using [Blast2GO](https://www.blast2go.com/) or the [Trinotate](https://rnabio.org/module-07-trinotate/0007/02/01/Trinotate/) pipeline. Then the `enricher()` or `GSEA()` functions can be used to perform GO analysis for these organisms, similar to the examples using WikiPathways and MSigDB. Another solution is to create an `OrgDb` on your own using the `r Biocpkg("AnnotationForge")` package.
+
+### Custom OrgDb: `ont = "ALL"` needs a `GOALL` keytype
+
+An `OrgDb` built with `AnnotationForge::makeOrgPackage(goTable = "go")` does not
+expose a `GOALL` keytype, so `enrichGO(ont = "ALL")` fails with
+`Invalid keytype: GOALL`. Run `ont = "BP"`, `"MF"`, and `"CC"` as separate calls
+instead (the same workaround applies to `gseGO()`). This is a limitation of the
+custom annotation object, not of the enrichment engine.
 
 
 Here is an example of querying GO annotation from Ensembl using `r Biocpkg("biomaRt")`. 

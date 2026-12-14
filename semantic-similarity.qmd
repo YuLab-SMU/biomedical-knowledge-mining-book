@@ -179,6 +179,15 @@ term scores are combined. The notes below collect failure modes reported and
 resolved in the GOSemSim, DOSE and meshes issue trackers. They are about *when a
 result silently changes meaning*, not about function syntax.
 
+### Tied adjusted p-values are not rounding
+
+Benjamini–Hochberg adjustment takes a cumulative minimum from the large-p end
+downward, so several terms legitimately share an identical `p.adjust` value
+([clusterProfiler #174](https://github.com/YuLab-SMU/clusterProfiler/issues/174)).
+This is not `p.adjust()` rounding its output. Those ties are why `p.adjust` is a
+weak default `by` metric when `simplify()` must choose a representative term;
+prefer a similarity-based measure or a statistic that breaks the ties.
+
 ### The score is not a calibrated probability
 
 - **Resnik is unnormalised** ([GOSemSim #23](https://github.com/YuLab-SMU/GOSemSim/issues/23)).

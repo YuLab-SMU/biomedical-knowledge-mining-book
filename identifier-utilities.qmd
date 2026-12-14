@@ -99,6 +99,12 @@ head(y, 3)
 
 For those functions that internally support `readable` parameter, user can also use `setReadable` for translating gene IDs.
 
+Translation only happens when the `OrgDb` actually carries a symbol mapping for
+the given `keyType`. When it does not, current versions warn and return the
+original IDs rather than raising an error, so untranslated values in `geneID`
+are a mapping-content fact, not a failed enrichment. Older releases raised an
+unhelpful `.testForValidCols` error in the same situation.
+
 
 ## Parsing GMT files {#read-gmt}
 

@@ -48,6 +48,19 @@ stopifnot(is.numeric(geneList), !is.null(names(geneList)))
 stopifnot(all(is.finite(geneList)))
 ```
 
+The statistic must also be on a comparable scale and increase with biological
+significance. A signed log fold-change, or `-log10(p)` with the sign restored
+from the effect direction, works; raw p-values point the wrong way (smaller is
+more significant, but the vector must *decrease* in significance), and skewed,
+un-normalised expression values can break the q-value π₀ estimate. Both surface
+as engine errors, yet the fix is to choose a better ranking statistic, not to
+change enrichment settings.
+
+Identical scores receive an arbitrary order in the ranking. The fgsea warning
+about "ties in the preranked stats" is informational rather than a failed test,
+but it can shift borderline results; keep enough precision in the statistic and
+set a seed, as described in the [reproducible report](reproducible-report.qmd#reproducible-report).
+
 ### Inspecting pathways with `NA` multilevel p-values
 
 Some multilevel GSEA pathways can have `NA` p-values when the relevant null
@@ -70,6 +83,25 @@ sum(is.na(all_tested@result$pvalue))
 
 
 
+
+
+## Why are all my p-values 1? {#sec-all-p-one}
+
+An ORA table in which every `pvalue`, `qvalue`, and `p.adjust` equals 1 is not
+evidence of weak biology. Check the data contract before touching a cutoff:
+
+* **The selected list may be the background.** When the query genes are the
+  same collection as the tested `universe`, `GeneRatio` equals `BgRatio` for
+  every term and the hypergeometric tail probability is 1 by construction. This
+  is arithmetic, not an engine failure.
+* **The identifiers may not match the annotation.** If the query IDs use a
+  different namespace from `TERM2GENE` or the `OrgDb`, no term gains an overlap
+  and the same all-1 table results. This is the silent cousin of the explicit
+  "No gene can be mapped" error below.
+
+Compare `GeneRatio` with `BgRatio` in the first rows before changing any
+cutoff, then return to [the data contract](data-contract.qmd) for the namespace
+and universe rules.
 
 
 ## No gene can be mapped
@@ -106,6 +138,12 @@ ids[!grepl("^[0-9]+$", ids)]
 ### Other causes
 
 If the IDs are clean integers and the problem persists, the usual suspects are a mismatched `keyType`, an `organism` code that does not correspond to your IDs, or an outdated annotation source — see the two links above.
+
+A third pattern is a version or isoform suffix on gene-level IDs, such as
+`AT1G14200.1` or `LOC_Os01g01010.1`. These strings do not match gene-level
+`OrgDb` keys; strip the trailing `\..*` and re-map before concluding that the
+organism is unsupported. Unlike the Excel corruption described above, the base
+ID is intact and the mapping is recoverable.
 
 ### Do not confuse a failed download with a failed mapping {#sec-failed-download}
 
@@ -230,6 +268,11 @@ Network-backed examples are optional evidence or knowledge acquisition steps; th
 | Reactome, WikiPathways, g:Profiler, enrichR, WebGestalt | External knowledge or result import | Source URL, query parameters, database release, access date, and returned schema | Reuse a saved result table or convert a complete local table with the import constructors. |
 | `biomaRt`, AnnotationHub, and GOA downloads | Identifier or annotation acquisition | Host/release, query, access date, species, and package version | Cache the downloaded mapping or freeze it as `TERM2GENE`/`TERM2NAME` or GSON. |
 
+For WikiPathways specifically, a 404 or `cannot open the connection` from
+`enrichWP()`/`gseWP()` usually means the built-in resolver points at a stale
+dated GMT filename or an old archive host. Updating `clusterProfiler` is the
+remedy; see [WikiPathways analysis](other-databases.qmd#sec-wikipathways-404).
+
 For any remote call, distinguish these cases:
 
 1. **Connection failure or timeout:** the machine did not obtain the resource; inspect proxy, firewall, DNS, or service availability.
@@ -237,6 +280,27 @@ For any remote call, distinguish these cases:
 3. **Empty or low-coverage result:** the request succeeded but the organism, identifier namespace, release, or biological scope may not match.
 
 The reproducible record should include the exact downloaded or serialized resource when redistribution permits it. If the resource cannot be redistributed, retain its accession, release, access date, query, checksum where possible, and the mapping counts used in the analysis. The [reproducible report](reproducible-report.qmd#reproducible-report) provides the delivery checklist; the [KEGG chapter](kegg-enrichment.qmd#clusterprofiler-kegg) and [external-result import chapter](enrichplot-import.qmd#sec-visualization-import) show the corresponding APIs.
+
+### Offline and proxied machines: loading blocks on version diagnosis {#sec-offline-version-diagnosis}
+
+Without internet access, loading `clusterProfiler` can fail before any analysis
+starts: BiocManager performs an online version diagnosis and times out fetching
+`bioconductor.org/config.yaml`. The installation itself is fine. Set
+`BIOCONDUCTOR_ONLINE_VERSION_DIAGNOSIS=FALSE` before loading the package to skip
+the check and use the installed versions.
+
+### OrgDb and SQLite errors are local filesystem or cache problems {#sec-sqlite-errors}
+
+Errors such as `database or disk is full`, `database disk image is malformed`,
+and `unable to open database file` raised from an `OrgDb` or `.db` call come from
+the local RSQLite/annotation layer — a read-only container, an unwritable or
+full temporary directory, or a corrupted BiocFileCache — not from the
+enrichment engine. A useful layer-isolating test is that `gseKEGG()` still works
+in the same session because it does not need an `OrgDb`. When enrichment is
+launched across many cores, forked workers can also share one SQLite connection
+and fail sporadically with the same symptom; freeze the term-to-gene mapping
+(for example with `enricher()` and a saved `TERM2GENE` table) or use a
+non-forking parallel backend.
 
 ## Next steps
 

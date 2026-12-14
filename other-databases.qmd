@@ -40,6 +40,16 @@ get_wp_organisms()
 
 `enrichWP()` and `gseWP()` download the WikiPathways GMT file over the network, and that download can fail transiently, so these calls are wrapped in `retry()` (defined in `_common.R`); feel free to drop the wrapper in your own analysis.
 
+### When the GMT download returns 404 {#sec-wikipathways-404}
+
+WikiPathways keeps only the current *dated* GMT under `/current/gmt/`, and both
+the archive host and the monthly filename rotate. A 404 or "cannot open the
+connection" from `enrichWP()`/`gseWP()` or `get_wp_organisms()` therefore means
+the resolver built into the installed package is pointing at a stale file or
+old host — not that your gene IDs or organism code are wrong. Update
+`clusterProfiler` before changing the analysis; only freeze a GMT locally when
+you need a fixed annotation release.
+
 ```{r}
 #| label: enrichwp-example
 #| eval: false
