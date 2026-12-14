@@ -56,6 +56,7 @@ Continue to [evidence-guided interpretation](interpretation.qmd#evidence-guided-
 - Comparing results made with different universes without noting the difference.
 - Interpreting a readable symbol table as if it changed the statistical test.
 - Reporting only the top terms without the database, release, identifier type, and parameters.
+- Reading a surprising label as a specific signal before checking the term's size and member genes — very broad pathways (for example KEGG `hsa05171`, "COVID-19", which includes many ribosome and immune genes) overlap almost any human gene list.
 
 ## Next steps
 

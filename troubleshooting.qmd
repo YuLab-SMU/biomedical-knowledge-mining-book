@@ -38,6 +38,12 @@ names(geneList) = as.character(d[,1])
 geneList = sort(geneList, decreasing = TRUE)
 ```
 
+A ranked tibble or data.frame is not a substitute for this vector. Passing one
+to `gseGO()`/`GSEA()` produces the cryptic error
+`` `[.data.frame`(x, order(x, ...)): undefined columns selected `` because
+`order()`/`xtfrm()` operate on columns instead of a numeric vector. Build the
+named vector above rather than changing enrichment settings.
+
 The ranking must also be finite. Check for `NA`, `NaN`, or `Inf` before calling
 GSEA; `enrichit` stops rather than assigning a meaningful rank to a non-finite
 statistic:
@@ -132,6 +138,11 @@ A quick check in R — any ID that is not a plain integer is suspect:
 ids <- c("25081", "84604", "1.01E+08", "1E+08", "24614")
 ids[!grepl("^[0-9]+$", ids)]
 ```
+
+Invisible leading or trailing whitespace is a third, easily missed cause:
+`check_gene_id()` and `gseKEGG()` match IDs literally, so a valid ID with a
+space around it is reported as unrecognised even with the right organism and
+`keyType`. Strip it before testing with `ids <- trimws(ids)`.
 
 **How to avoid it.** Export the ID column as *text*: in Excel, format the column as "Text" *before* pasting the IDs in, or import via "Data → From Text/CSV" and set the column type to text. Then read it into R as character, e.g. `readr::read_tsv(file, col_types = readr::cols(ENTREZID = "c"))`. Never round-trip identifiers through a spreadsheet's default number formatting.
 

@@ -262,6 +262,12 @@ expose a `GOALL` keytype, so `enrichGO(ont = "ALL")` fails with
 instead (the same workaround applies to `gseGO()`). This is a limitation of the
 custom annotation object, not of the enrichment engine.
 
+Symbol-level annotation in a custom `OrgDb` can also be lossy: one-to-many
+symbol↔protein mappings mean the same genes may yield far fewer significant
+terms with symbols than with stable protein IDs. A large gap between two
+namespaces traces to how the annotation was built, not to the enrichment engine
+— record the `keyType` used with the result.
+
 
 Here is an example of querying GO annotation from Ensembl using `r Biocpkg("biomaRt")`. 
 
@@ -342,6 +348,12 @@ record the choice with the reduced result. The mathematics of the graph-based
 GO measure is in [the Wang method](semantic-similarity.qmd#wang-method); the
 exact set of measures and their arguments are in `simplify()`.
 
+For a `compareClusterResult`, `simplify_ALL()` applies the reduction ontology by
+ontology. Its `semData = NULL` default is deliberate: the internal
+`simplify_internal()` computes the GOSemSim semantic data from the `OrgDb` on
+the fly (with a message) for each ontology, so no semantic data needs to be
+pre-built or supplied.
+
 A complementary strategy is Bayesian term selection, which uses term-gene coverage to rank terms by posterior explanatory support instead of semantic similarity alone (see @sec-bayes-enrich).
 
 In @fig-simplify-emapplot(A), we can found that there are many redundant terms form a highly condense network. After removing redundant terms using the `simplify()` method, the result is more clear to view the whole story.
@@ -407,6 +419,22 @@ Setting `maxGSSize = Inf` is safe and supported: `get_geneSet_index()` treats `N
 For reproducibility, document the values you chose together with the annotation release and package versions; the [Appendix reproducibility record](appendix.qmd#reproducibility-record) lists this explicitly.
 2.  **Universe**: If you provide a custom `universe` (background gene list), ensure it is large enough. A small universe can make it statistically difficult to find enrichment.
 3.  **P-value Adjustment**: `clusterProfiler` uses multiple testing correction (e.g., BH) by default. Some web tools might use raw p-values or different thresholds, leading to more (but potentially false positive) results. `clusterProfiler` tends to be more conservative and reliable.
+
+Lowering `pvalueCutoff` cannot rescue a table whose adjusted p-values are all
+above the threshold: the cutoff is applied to `p.adjust` (and `qvalue`), not to
+the raw p-values. A large custom universe also dilutes the hypergeometric
+overlap for every term, so even small raw p-values may not survive correction.
+Inspect the raw-p distribution, the number of terms tested, and the universe
+size before changing a cutoff.
+
+### Why do my p-values differ from topGO? {#sec-topgo-differences}
+
+`enrichGO()` tests each GO term with a hypergeometric test and adjusts across
+terms, while topGO's `weight01` algorithm down-weights genes already explained
+by neighbouring terms. These are different statistics under different null
+models, so their p-values are not comparable — topGO frequently reports `p = 1`
+for terms `enrichGO()` calls significant. Compare tools only on the same gene
+universe with the same statistic.
 
 ### Annotation quality
 
